@@ -1,0 +1,8 @@
+# Install torch/torchvision matching your CUDA separately.
+numpy<2
+opencv-python-headless<4.12
+Pillow
+PyYAML
+scipy
+safetensors
+pytest

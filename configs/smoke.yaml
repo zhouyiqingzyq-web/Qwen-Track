@@ -1,0 +1,33 @@
+model:
+  mode: smoke
+  domains: {VIS: 16, NIR: 25, RedNIR: 15}
+  mock_dim: 32
+  tokens: 4
+  vision: true
+  context: true
+  propagate: true
+  spectral_condition: true
+  deepstack: true
+data:
+  template_size: 64
+  search_size: 96
+  template_factor: 2.0
+  search_factor: 4.0
+  center_jitter: 1.0
+  scale_jitter: 0.2
+  num_search: 2
+  max_interval: 8
+  samples_per_epoch: 6
+train:
+  seed: 17
+  epochs: 1
+  batch_size: 1
+  accum: 2
+  workers: 0
+  lr: 0.0001
+  weight_decay: 0.0001
+  clip: 1.0
+  amp: false
+test:
+  hann: true
+  include_initial: true
