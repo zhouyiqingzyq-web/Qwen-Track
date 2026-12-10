@@ -33,6 +33,11 @@
 | 25 | [Decoder parameter estimates by model size](25_decoder_parameter_estimates.svg) | 理论估算 |
 | 26 | [Estimated new trainable parameter distribution](26_trainable_parameter_estimates.svg) | 理论估算 |
 | 27 | [Experimental implementation roadmap](27_experimental_roadmap.svg) | 实验方案 |
+| 28 | [当前实现：结构、数据流、梯度与在线状态](28_current_code_flow.md) | 2026-12-10 源码对照 |
+
+## 当前源码对照（2026-12-10）
+
+[28_current_code_flow.md](28_current_code_flow.md) 把总方法、HSVA/SCCI/IIFL 内部流、张量尺寸、冻结/可训练梯度、训练 actor 与在线测试状态统一映射到当前 **QwenHSTrack 本地工作区**源码。该工作区的模型代码尚未同步到本初版仓库；本页以图文说明为准，不表示本仓库已有相同程序文件。默认 SCCI 条件来自融合后特征；本地新增 `spectral_condition_source: native` 和 A9 用于比较融合前 DaSSP 特征。图 23 是建议的调度曲线，而当前训练代码的可选 StepLR 每个 epoch 步进一次。15b/15c、16、20–27 仍是方案/示意，不能作为已完成实验结果。
 
 ## 预览
 
