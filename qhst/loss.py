@@ -1,5 +1,7 @@
 import torch
 from torch.nn import functional as F
+from lib.utils.heapmap_utils import generate_heatmap
+from lib.utils.focal_loss import FocalLoss
 
 def decode(out,window=False):
     score=out['score'].float(); b,_,h,w=score.shape
@@ -22,8 +24,32 @@ def giou(a,b):
     return inter/union.clamp_min(1e-6)-(enc-union)/enc.clamp_min(1e-6)
 
 def tracking_loss(out,gt):
-    p=out['score'].float().clamp(1e-5,1-1e-5); b,_,h,w=p.shape; gt=gt.float()
-    ctr=gt[:,:2]+gt[:,2:]/2; grid=ctr*torch.tensor([w,h],device=p.device); ix=grid[:,0].floor().long().clamp(0,w-1); iy=grid[:,1].floor().long().clamp(0,h-1); idx=iy*w+ix
-    yy,xx=torch.meshgrid(torch.arange(h,device=p.device),torch.arange(w,device=p.device),indexing='ij'); target=torch.exp(-((xx[None]-ix[:,None,None])**2+(yy[None]-iy[:,None,None])**2)/2)[:,None]; pos=target.eq(1)
-    focal=-(torch.log(p)*(1-p)**2*pos+torch.log1p(-p)*p**2*(1-target)**4*(~pos)).sum()/b
-    pred=box_at(out,idx); return focal+5*F.l1_loss(pred,gt)+2*(1-giou(pred,gt)).mean()
+    """DaSSP/OSTrack CENTER supervision for normalized xywh ground truth."""
+    score=out['score'].float()
+    if score.ndim!=4 or score.shape[1]!=1 or score.shape[-1]!=score.shape[-2]:
+        raise ValueError('CENTER score must have shape [B,1,H,H]')
+    if gt.shape!=(score.shape[0],4):
+        raise ValueError('Ground truth must have shape [B,4]')
+    gt=gt.to(device=score.device,dtype=torch.float32)
+    if not torch.isfinite(gt).all() or (gt[:,2:]<=0).any():
+        raise ValueError('Ground truth boxes must be finite with positive width and height')
+    # Upstream generate_heatmap uses target width/height and a rounded center.
+    grid=score.shape[-1]
+    target=generate_heatmap(gt.unsqueeze(0),patch_size=grid*16,stride=16)[0].unsqueeze(1)
+    focal=FocalLoss()(score.clamp(1e-6,1-1e-6),target)
+    if 'pred_boxes' in out:
+        pred_c=out['pred_boxes'].float()
+        if pred_c.shape!=(score.shape[0],1,4):
+            raise ValueError('CENTER pred_boxes must have shape [B,1,4]')
+        pred_c=pred_c[:,0]
+        pred=torch.cat((pred_c[:,:2]-pred_c[:,2:]/2,pred_c[:,2:]),1)
+    else:
+        # Smoke head uses the same score-argmax rule as the original head.
+        pred=decode(out)
+    if not torch.isfinite(pred).all() or (pred[:,2:]<=0).any():
+        raise ValueError('Predicted boxes must be finite with positive width and height')
+    pred_xyxy=torch.cat((pred[:,:2],pred[:,:2]+pred[:,2:]),1)
+    gt_xyxy=torch.cat((gt[:,:2],gt[:,:2]+gt[:,2:]),1).clamp(0,1)
+    l1=F.l1_loss(pred_xyxy,gt_xyxy)
+    giou_loss=(1-giou(pred,torch.cat((gt_xyxy[:,:2],gt_xyxy[:,2:]-gt_xyxy[:,:2]),1))).mean()
+    return focal+5*l1+2*giou_loss

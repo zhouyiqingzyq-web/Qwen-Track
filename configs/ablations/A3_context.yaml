@@ -12,9 +12,9 @@ model:
   spectral_condition: false
   deepstack: true
   dassp:
-    repo: external/DaSSP-Net
-    yaml: external/DaSSP-Net/experiments/vipt/deep_all.yaml
-    checkpoint: weights/dassp.pth.tar
+    repo: bundled
+    yaml: lib/config/vipt/deep_all.yaml
+    checkpoint: weights/dassp_local_derivative.pth
     train_prefixes:
     - prompt_hsi_blocks_new
     - prompt_hsi_norms_new

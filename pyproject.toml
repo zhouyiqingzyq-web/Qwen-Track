@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwenhstrack"
+version = "0.2.0"
+description = "Research framework for hyperspectral object tracking"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy<2",
+  "opencv-python-headless<4.12",
+  "Pillow",
+  "PyYAML",
+  "scipy",
+  "safetensors",
+]
+
+[project.optional-dependencies]
+official = ["transformers==4.57.3", "timm==0.6.13", "easydict", "einops"]
+test = ["pytest"]
+
+[project.scripts]
+qhst = "qhst.cli:main"
+qhst-train = "tracking.train:main"
+qhst-test = "tracking.test:main"
+
+[tool.setuptools.packages.find]
+include = ["qhst*", "lib*", "tracking*"]
+
+[tool.setuptools.package-data]
+"lib.config.vipt" = ["*.yaml"]

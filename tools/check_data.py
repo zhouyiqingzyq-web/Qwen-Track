@@ -1,19 +1,116 @@
-import argparse
-from qhst.data import read_manifest,read_cube
-from qhst.engine import read_cfg,check_rows
+"""Audit HOT manifests, split overlap, native cubes, and visible boxes."""
 
-def main():
-    p=argparse.ArgumentParser(); p.add_argument('--config',required=True); p.add_argument('--train',required=True); p.add_argument('--test',required=True); a=p.parse_args(); c=read_cfg(a.config); tr=read_manifest(a.train); te=read_manifest(a.test)
-    if set(f for r in tr for f in r['frames']) & set(f for r in te for f in r['frames']): raise ValueError('Train/test frame path overlap')
-    if {r['name'] for r in tr}&{r['name'] for r in te}: raise ValueError('Train/test sequence name overlap')
-    for split,rows in [('train',tr),('test',te)]:
-        check_rows(rows,c)
-        for r in rows:
-            shapes=set()
-            for f in r['frames']: shapes.add(read_cube(f,r).shape)
-            if len(shapes)!=1: raise ValueError(f"Variable shape {r['name']}: {shapes}")
-            if split=='test' and not r['visible'][0]: raise ValueError('Missing first frame GT')
-            h,w,_=next(iter(shapes)); b=r['boxes'][r['visible']]; ctr=b[:,:2]+b[:,2:]/2
-            if ((ctr<0).any(1)|(ctr[:,0]>=w)|(ctr[:,1]>=h)).any(): raise ValueError(f"GT center outside native cube {r['name']}; verify coordinate scale")
-        print(split,len(rows),'sequences: passed')
-if __name__=='__main__': main()
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+from qhst.config import read_cfg
+from qhst.protocols import check_rows, read_cube, read_manifest, split_fingerprint, validate_disjoint
+
+
+def frame_indices(count, limit):
+    if limit is None or limit >= count:
+        return list(range(count))
+    if limit < 1:
+        raise ValueError("--max-frames must be positive")
+    if limit == 1:
+        return [0]
+    return sorted(set(np.linspace(0, count - 1, limit, dtype=int).tolist()))
+
+
+def audit_split(name, rows, cfg, max_frames=None):
+    check_rows(rows, cfg)
+    domains = {}
+    sequences = []
+    for row in rows:
+        frames = row["frames"]
+        visible = row["visible"]
+        if name != "train" and not visible[0]:
+            raise ValueError(f"{name}/{row['name']}: initial frame requires valid GT")
+        if not visible.any():
+            raise ValueError(f"{name}/{row['name']}: no valid GT frames")
+        selected = frame_indices(len(frames), max_frames)
+        reference_shape = None
+        for index in selected:
+            try:
+                cube = read_cube(frames[index], row)
+            except Exception as exc:
+                raise ValueError(f"{name}/{row['name']} frame {index} ({frames[index]}): {exc}") from exc
+            shape = tuple(cube.shape)
+            if reference_shape is not None and shape != reference_shape:
+                raise ValueError(f"{name}/{row['name']}: variable cube shape {reference_shape} vs {shape} at frame {index}")
+            reference_shape = shape
+        height, width, channels = reference_shape
+        expected_channels = row["bands"] + (3 if row["layout"].endswith("_RGB_HSI") or "rgb_frames" in row else 0)
+        if channels != expected_channels:
+            raise ValueError(f"{name}/{row['name']}: expected {expected_channels} decoded channels, got {channels}")
+        boxes = row["boxes"]
+        centers = boxes[:, :2] + boxes[:, 2:] / 2
+        outside = visible & ((centers < 0).any(axis=1) | (centers[:, 0] >= width)
+                             | (centers[:, 1] >= height))
+        if outside.any():
+            index = int(np.flatnonzero(outside)[0])
+            raise ValueError(f"{name}/{row['name']} frame {index + 1} ({frames[index]}): "
+                             f"visible GT {boxes[index].tolist()} center outside native cube "
+                             f"{width}x{height}; verify coordinate scale or source annotation")
+        domains[row["domain"]] = domains.get(row["domain"], 0) + 1
+        sequences.append({"name": row["name"], "domain": row["domain"], "frames": len(frames),
+                          "visible_frames": int(visible.sum()), "decoded_frames": len(selected),
+                          "shape_hwc": list(reference_shape)})
+    return {"sequences": len(rows), "frames": sum(len(row["frames"]) for row in rows),
+            "decoded_frames": sum(item["decoded_frames"] for item in sequences),
+            "visible_frames": sum(item["visible_frames"] for item in sequences),
+            "domains": domains, "manifest_sha256": split_fingerprint(rows), "sequence_details": sequences}
+
+
+def check_declared_visibility(path, rows):
+    """Catch explicit visible=True boxes that read_manifest would mask as invalid."""
+    raw_rows = json.loads(Path(path).read_text())
+    for raw, row in zip(raw_rows, rows):
+        declared = raw.get("visible")
+        if declared is None:
+            continue
+        invalid = np.asarray(declared, dtype=bool) & ~row["visible"]
+        if invalid.any():
+            raise ValueError(f"{row['name']}: visible=True has invalid GT at frame {int(np.flatnonzero(invalid)[0])}")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", required=True)
+    for split in ("train", "val", "test"):
+        parser.add_argument(f"--{split}", help=f"{split} manifest JSON")
+    parser.add_argument("--max-frames", type=int, help="Decode at most N evenly spaced frames per sequence, including endpoints")
+    parser.add_argument("--report", help="Write JSON audit report")
+    args = parser.parse_args(argv)
+    paths = {split: getattr(args, split) for split in ("train", "val", "test") if getattr(args, split)}
+    if not paths:
+        parser.error("provide at least one of --train, --val, --test")
+    if args.max_frames is not None and args.max_frames < 1:
+        parser.error("--max-frames must be positive")
+    cfg = read_cfg(args.config)
+    splits = {name: read_manifest(path) for name, path in paths.items()}
+    for name, rows in splits.items():
+        check_declared_visibility(paths[name], rows)
+    names = list(splits)
+    for i, first in enumerate(names):
+        for second in names[i + 1:]:
+            try:
+                validate_disjoint(splits[first], splits[second])
+            except ValueError as exc:
+                raise ValueError(f"{first}/{second} split overlap: {exc}") from exc
+    report = {name: audit_split(name, rows, cfg, args.max_frames) for name, rows in splits.items()}
+    for name, result in report.items():
+        print(f"{name}: {result['sequences']} sequences, {result['frames']} frames, "
+              f"{result['decoded_frames']} decoded; SHA256 {result['manifest_sha256']}")
+    if args.report:
+        destination = Path(args.report)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(json.dumps(report, indent=2) + "\n")
+    return report
+
+
+if __name__ == "__main__":
+    main()

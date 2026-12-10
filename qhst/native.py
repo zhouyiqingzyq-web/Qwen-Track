@@ -1,22 +1,27 @@
 """Native spectral branch; official DaSSP adapter or explicit smoke-only surrogate."""
-import sys
 from pathlib import Path
 import torch
 from torch import nn
 
 class OfficialDaSSP(nn.Module):
     def __init__(self,cfg,data):
-        super().__init__(); root=Path(cfg['repo']).resolve()
-        if not (root/'lib/models/vipt/ostrack_prompt.py').is_file(): raise FileNotFoundError('Extract official DaSSP-Net variant into configured repo')
-        sys.path.insert(0,str(root))
+        super().__init__()
+        if cfg.get('repo', 'bundled') != 'bundled':
+            raise ValueError('Use repo: bundled; the DaSSP/ViPT source is copied into this project')
+        root = Path(__file__).resolve().parents[1]
+        if not (root/'lib/models/vipt/ostrack_prompt.py').is_file():
+            raise FileNotFoundError(f'DaSSP/ViPT source missing under {root}')
+        def source_path(value):
+            path = Path(value).expanduser()
+            return root/path if not path.is_absolute() else path
         from lib.config.vipt.config import cfg as dc,update_config_from_file
         from lib.models.vipt import build_viptrack
-        update_config_from_file(str(Path(cfg['yaml']).resolve()))
+        update_config_from_file(str(source_path(cfg['yaml'])))
         if dc.MODEL.BACKBONE.TYPE!='vit_base_patch16_224_ce_prompt_all': raise ValueError('This adapter requires the all-domain DaSSP variant')
         if dc.DATA.SEARCH.SIZE!=data['search_size'] or dc.DATA.TEMPLATE.SIZE!=data['template_size'] or dc.MODEL.BACKBONE.STRIDE!=16: raise ValueError('DaSSP crop sizes/stride must match project config and checkpoint')
         self.net=build_viptrack(dc,training=False)
-        # Fail on missing/mismatched official weights, no silent fallback.
-        weights=torch.load(cfg['checkpoint'],map_location='cpu',weights_only=True)
+        # Require an exact match for the configured checkpoint; no silent fallback.
+        weights=torch.load(source_path(cfg['checkpoint']),map_location='cpu',weights_only=True)
         self.net.load_state_dict(weights['net'] if 'net' in weights else weights,strict=True)
         self.dim=self.net.backbone.embed_dim
         self.net.requires_grad_(False)
@@ -50,7 +55,8 @@ class OfficialDaSSP(nn.Module):
         # Call center head on search features only (forward_head takes last N).
         if self.net.head_type!='CENTER': raise ValueError('CENTER head required')
         out=self.net.forward_head(f,None)
-        return dict(score=out['score_map'],size=out['size_map'],offset=out['offset_map'])
+        return dict(score=out['score_map'],size=out['size_map'],offset=out['offset_map'],
+                    pred_boxes=out['pred_boxes'])
 
 class TinyNative(nn.Module):
     def __init__(self,domains,dim=32):

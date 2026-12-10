@@ -1,41 +1,10 @@
-# Local environments / caches
 __pycache__/
-*.py[cod]
+*.pyc
 .pytest_cache/
-.mypy_cache/
-.ruff_cache/
 .venv/
-venv/
-.env
-.env.*
-!.env.example
-
-# Credentials and private keys
-*.pem
-*.key
-credentials.json
-secrets.json
-
-# External dependencies, data and model weights
-/external/
-/weights/
-/datasets/
-/data/
-/manifests/
-/pretrained_models/
-*.safetensors
-*.pth
-*.pth.tar
-*.pt
-*.ckpt
-*.onnx
-
-# Local runs and generated files
-/demo/
-/output/
-/outputs/
-/runs/
-/results/
-/wandb/
-*.log
-.DS_Store
+build/
+*.egg-info/
+demo/
+output/
+results/
+weights/

@@ -42,7 +42,7 @@ flowchart TB
   FC --> COND[2×2 池化 + LN + Linear<br/>光谱条件残差]
   MG --> COND
   COND --> SEQ[因果序列: z16, P_prev4, x64, Query4]
-  DEEP --> DEC[冻结 Qwen Decoder 前 6 层<br/>视觉位置 DeepStack 注入]
+  DEEP --> DEC[冻结 Qwen Decoder 前 6 层<br/>视觉位置 DeepStack 注入<br/>裁剪时跳过完整模型末端 RMSNorm]
   SEQ --> DEC
   DEC --> SH[search hidden → 上采样到 256 token]
   DEC --> QH[Query hidden → P_current]
@@ -50,7 +50,7 @@ flowchart TB
   QH --> REL
   FC --> REL
   REL --> HEAD[DaSSP CENTER head]
-  HEAD --> OUT[score / size / offset / implicit]
+  HEAD --> OUT[score / size / offset / pred_boxes / implicit]
 ```
 
 `qhst/model.py` 的默认 `spectral_condition_source: fused` 在 `fuse` 后执行 `condition(down(...))`，因此条件中也包含 Qwen Vision 信号。设置 `spectral_condition_source: native` 时，条件仅使用融合前的 DaSSP 密集特征；A9 与 A5 构成两种来源的消融。两种方案的真实精度差异尚未验证。`vision=false` 时不构造 Qwen；`vision=true, context=false` 时只构造 Vision，不构造 Decoder。DaSSP 的 CE keep rate 当前固定为 1，确保密集网格不删 token。
@@ -62,7 +62,7 @@ flowchart TB
 | Qwen Vision 层级 | 模板 64、搜索 256 个未合并 token | `foundation.encode` | hook 三个 `deepstack_visual_indexes` 对应层 |
 | Qwen Merger / DeepStack | 模板 16、搜索 64 个 token | `foundation.encode` | 2×2 merge；三组 DeepStack |
 | Decoder 输入 | `B×88×Dq` | `model.forward`、`foundation.context` | `[z16, history4, x64, query4]` |
-| CENTER 图 | 搜索 16×16 网格 | `native.predict`、`loss.decode` | 取峰值 cell 的 size/offset，映射回原图 |
+| CENTER 图 | 搜索 16×16 网格；`pred_boxes` 为 `B×1×4` cxcywh | `native.predict`、`loss.decode` | 训练用原生 Head 预测峰值框；在线解码可加 Hann window |
 
 ## 3. 三个方法模块的内部流
 
@@ -146,7 +146,7 @@ stateDiagram-v2
   [*] --> Sample: 训练：选可见模板和有序搜索
   Sample --> CropGT: 各搜索围绕各自 GT 加扰动裁剪
   CropGT --> Forward: P_prev 初始为空
-  Forward --> Loss: 当前帧 focal / L1 / GIoU
+  Forward --> Loss: 尺度相关 Gaussian focal / 预测框 L1 / GIoU
   Loss --> Backward: 本帧 backward
   Backward --> Forward: P_current.detach → 下一搜索
   Backward --> Update: 片段结束，达到累积步数
@@ -175,10 +175,10 @@ stateDiagram-v2
 
 | 顺序 | 方案 | 当前状态 | 验收方法 |
 |---|---|---|---|
-| 1 | 逐域核对波段排列、伪彩、归一化、GT 坐标与官方读图器 | 接口已具备；真实数据未完成逐像素验收 | `tools/check_data.py` + `tools/visualize_data.py` + 官方 loader 固定帧对照 |
+| 1 | 逐域核对波段排列、伪彩、归一化、GT 坐标与官方读图器 | HOT2023 VIS/RedNIR/NIR 各一帧解码结果已与 DaSSP 公式逐像素一致；其余数据及标注坐标待验 | `tools/check_data.py` + `tools/visualize_data.py` + 官方 loader 固定帧对照 |
 | 2 | 区分 native-only 与融合后光谱条件，量化两路贡献 | 两种接口与 A9 已实现；真实精度未验证 | 同权重初始化、同 split 的 A5/A9 消融与模块梯度记录 |
 | 3 | 测量完整在线时延、显存与 GPU AMP 稳定性 | CPU smoke 与部分正式前后向已验 | 各域真实序列、`tools/profile_model.py`、在线 FPS 与峰值显存 |
-| 4 | 短闭环训练、有限在线模板、可靠性门控 | 研究建议，尚未实现 | 无 GT 泄漏测试、漂移和遮挡分组结果、同预算消融 |
-| 5 | LoRA、截断 BPTT、光谱专家或 CE | 研究建议，尚未实现 | 梯度图、负载/时延/显存、官方协议精度与参数预算 |
+| 4 | Stop Gradient 与有限步截断 BPTT 的帧间隐式学习对照 | 当前仅实现 Stop Gradient | 两帧梯度图、显存与官方协议精度 |
+| 5 | LoRA、逐层视觉交互与 CE 空间索引恢复 | 研究建议，尚未实现 | 同预算消融、负载/时延/显存及官方协议精度 |
 
 01–27 号图中的 15b/15c、16、20–27（及 01 的历史分支）属于建议或示意；当前实现应以本页与源码为准。原图 23 的说明写成按优化步调度，而现代码在 `qhst/training/trainer.py` 中每个 epoch 调用 `scheduler.step()`；若未来改变调度单位，应同步更新配置、恢复语义及图示。

@@ -55,34 +55,47 @@ def load_prefix(module,root,prefix):
 
 
 class QwenFoundation(nn.Module):
-    def __init__(self,cfg):
+    def __init__(self,cfg,context_enabled=True):
         super().__init__()
         import transformers
         if transformers.__version__!='4.57.3': raise RuntimeError('Pin transformers==4.57.3 for native Qwen interfaces')
         from transformers.models.qwen3_vl.configuration_qwen3_vl import Qwen3VLConfig
         from transformers.models.qwen3_vl.modeling_qwen3_vl import Qwen3VLVisionModel,Qwen3VLTextModel
         root=Path(cfg['weights']); conf=Qwen3VLConfig.from_dict(json.loads((root/'config.json').read_text()))
-        v=conf.vision_config; t=conf.text_config; depth=int(cfg['decoder_layers'])
+        v=conf.vision_config; t=conf.text_config; depth=int(cfg.get('decoder_layers',4))
+        full_decoder_depth=t.num_hidden_layers
         if v.patch_size!=16 or v.spatial_merge_size!=2 or v.temporal_patch_size!=2 or v.in_channels!=3: raise ValueError('Unsupported Qwen vision geometry')
-        if not 4<=depth<=t.num_hidden_layers: raise ValueError('Use >=4 layers to read all 3 DeepStack injections')
+        if context_enabled and not 4<=depth<=t.num_hidden_layers: raise ValueError('Use >=4 layers to read all 3 DeepStack injections')
         self.vdim=v.hidden_size; self.ddim=t.hidden_size; self.indices=list(v.deepstack_visual_indexes)
+        if len(self.indices)!=3: raise ValueError('Expected three Qwen DeepStack vision levels')
         v._attn_implementation='sdpa'; t._attn_implementation='sdpa'; t.num_hidden_layers=depth; t.use_cache=False
         # Avoid allocating the original vocabulary table; input embeddings are supplied directly.
         t.vocab_size=1; t.pad_token_id=None
         self.vision=Qwen3VLVisionModel(v); load_prefix(self.vision,root,'model.visual.')
-        self.decoder=Qwen3VLTextModel(t); self.decoder.embed_tokens=nn.Identity()
-        init=cfg.get('decoder_init','pretrained')
-        if init=='pretrained': load_prefix(self.decoder,root,'model.language_model.')
-        elif init!='random': raise ValueError('decoder_init must be pretrained or random')
-        self.train_decoder=bool(cfg.get('train_decoder',False))
+        self.decoder=None
+        self.train_decoder=context_enabled and bool(cfg.get('train_decoder',False))
+        if context_enabled:
+            self.decoder=Qwen3VLTextModel(t); self.decoder.embed_tokens=nn.Identity()
+            # The pretrained final RMSNorm belongs after all 28 layers. A
+            # truncated prefix should expose the raw intermediate hidden state
+            # used by the next layer in the full model. Tracking projections
+            # in model.py apply their own trainable LayerNorm.
+            if depth<full_decoder_depth: self.decoder.norm=nn.Identity()
+            init=cfg.get('decoder_init','pretrained')
+            if init=='pretrained': load_prefix(self.decoder,root,'model.language_model.')
+            elif init!='random': raise ValueError('decoder_init must be pretrained or random')
         self.use_checkpoint=cfg.get('checkpoint',True)
-        self.vision.requires_grad_(False); self.decoder.requires_grad_(self.train_decoder); self.eval()
+        self.vision.requires_grad_(False)
+        if self.decoder is not None: self.decoder.requires_grad_(self.train_decoder)
+        self.eval()
         pp=root/'preprocessor_config.json'
         params=json.loads(pp.read_text()) if pp.exists() else {}
         self.register_buffer('mean',torch.tensor(params.get('image_mean',[.5]*3)).view(1,3,1,1),persistent=False)
         self.register_buffer('std',torch.tensor(params.get('image_std',[.5]*3)).view(1,3,1,1),persistent=False)
     def train(self,mode=True):
-        super().train(False); self.decoder.train(mode and self.train_decoder); return self
+        super().train(False)
+        if self.decoder is not None: self.decoder.train(mode and self.train_decoder)
+        return self
     def encode(self,x):
         b,_,h,w=x.shape; gh,gw=h//16,w//16
         patches,grid=pack_patches((x-self.mean)/self.std)
@@ -93,9 +106,20 @@ class QwenFoundation(nn.Module):
             merged,deep=self.vision(patches,grid_thw=grid)
         finally:
             for handle in handles: handle.remove()
+        if set(cache)!=set(self.indices) or len(deep)!=3:
+            raise RuntimeError('Qwen Vision hook/DeepStack output no longer matches the pinned interface')
+        if merged.shape!=(b*(gh//2)*(gw//2),self.ddim):
+            raise RuntimeError(f'Unexpected Qwen merged grid: {merged.shape}')
+        if any(cache[i].shape!=(b*gh*gw,self.vdim) for i in self.indices):
+            raise RuntimeError('Unexpected Qwen unmerged vision grid')
         levels=[unshuffle(cache[i],b,gh,gw,2) for i in self.indices]
         return levels,merged.reshape(b,-1,self.ddim),[d.reshape(b,-1,self.ddim) for d in deep]
     def context(self,seq,zdeep,xdeep,nz,nx,k,zh,xh):
+        if self.decoder is None: raise RuntimeError('Qwen Decoder is disabled for this vision-only configuration')
+        if seq.ndim!=3 or seq.shape[1]!=nz+nx+2*k or seq.shape[2]!=self.ddim:
+            raise ValueError('Qwen context token shape does not match template/history/search/query lengths')
+        if len(zdeep)!=len(xdeep) or len(zdeep) not in (0,3):
+            raise ValueError('Qwen DeepStack must contain zero or three aligned levels')
         b=seq.shape[0]; pos=spatial_positions(b,zh,zh,xh,xh,k,seq.device)
         mask=torch.zeros(b,seq.shape[1],device=seq.device,dtype=torch.bool); mask[:,:nz]=True; mask[:,nz+k:nz+k+nx]=True
         deep=[torch.cat([a,d],dim=1).reshape(-1,self.ddim) for a,d in zip(zdeep,xdeep)]

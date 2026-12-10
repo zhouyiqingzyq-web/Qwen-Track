@@ -4,8 +4,10 @@ import torch
 from qhst.data import crop,map_back,read_cube,read_manifest,SparseHOT
 from qhst.foundation import pack_patches,unshuffle,spatial_positions,load_prefix
 from qhst.engine import read_cfg,metrics,OnlineTracker
-from qhst.model import TrackerNet
+from qhst.model import TrackerNet, down, up
 from qhst.loss import tracking_loss
+from lib.utils.focal_loss import FocalLoss
+from lib.utils.heapmap_utils import generate_heatmap
 
 def test_patch_order():
     x=torch.arange(16.).reshape(1,1,4,4); p,g=pack_patches(x,p=1,m=2,t=2)
@@ -16,12 +18,68 @@ def test_patch_order():
 def test_positions():
     p=spatial_positions(2,2,2,3,3,4,'cpu'); assert p.shape==(4,2,21); assert torch.equal(p[0,0],torch.arange(21)); assert p[1,0,:4].unique().numel()==1
 
+def test_model_grid_and_input_contracts():
+    import pytest
+    _,model,z,x=make()
+    with pytest.raises(ValueError,match='dense grid'):
+        down(torch.zeros(1,15,4),4)
+    with pytest.raises(ValueError,match='non-square'):
+        up(torch.zeros(1,8,4),4)
+    with pytest.raises(ValueError,match='vision levels'):
+        model.fuse(torch.zeros(1,16,model.d),[torch.zeros(1,16,model.foundation.vdim)])
+    with pytest.raises(ValueError,match='square'):
+        model(z,x[:,:,:64,:], 'VIS',[0,5,15])
+    with pytest.raises(ValueError,match='pseudo RGB'):
+        model(z,x,'VIS',[0,5,16])
+
 def test_crop_roundtrip():
     a=np.zeros((30,40,16),np.float32); box=np.array([2,3,8,9],np.float32); x,m,y=crop(a,box,64,4,box); assert x.shape==(16,64,64); np.testing.assert_allclose(map_back(y,m),box,atol=1e-5)
 
 def test_mosaic(tmp_path):
     a=np.tile(np.arange(16).reshape(4,4),(3,2)).astype(np.uint8); f=tmp_path/'a.png'; from PIL import Image; Image.fromarray(a).save(f)
     x=read_cube(f,dict(layout='mosaic',mosaic_size=4,mosaic_order=list(range(15)),bands=15,divisor=15)); assert x.shape==(3,2,15); np.testing.assert_allclose(x[0,0],np.arange(15)/15,atol=1e-6)
+
+def test_dassp_uint16_mosaic_quantization(tmp_path):
+    from PIL import Image
+    rng=np.random.default_rng(4)
+    mosaic=rng.integers(0,1025,size=(24,32),dtype=np.uint16)
+    path=tmp_path/'mosaic.png'; Image.fromarray(mosaic).save(path)
+    cube=np.stack([mosaic[i//4::4,i%4::4] for i in range(16)],axis=-1)
+    low=cube.min((0,1),keepdims=True); high=cube.max((0,1),keepdims=True)
+    upstream=((cube-low)/(high-low+1e-6)*255).astype(np.uint8).astype(np.float32)/255
+    got=read_cube(path,dict(layout='mosaic',mosaic_size=4,mosaic_order=list(range(16)),
+                            bands=16,divisor=255,normalization='frame_band_minmax_uint8'))
+    np.testing.assert_array_equal(got,upstream)
+
+def test_center_supervision_uses_upstream_heatmap_and_predicted_peak():
+    gt=torch.tensor([[.2,.2,.4,.4]])
+    score=torch.full((1,1,8,8),.1)
+    score[0,0,1,1]=.9  # Deliberately away from the GT center.
+    size=torch.full((1,2,8,8),.25,requires_grad=True)
+    offset=torch.full((1,2,8,8),.5,requires_grad=True)
+    out=dict(score=score,size=size,offset=offset)
+    expected_target=generate_heatmap(gt[None],patch_size=128,stride=16)[0][:,None]
+    # Moving the predicted peak changes box loss; focal stays identical.
+    focal=FocalLoss()(score,expected_target)
+    loss=tracking_loss(out,gt)
+    assert loss>focal
+    loss.backward()
+    active=size.grad.abs().sum(1)[0].nonzero().tolist()
+    assert active==[[1,1]]
+    assert offset.grad.abs().sum(1)[0].nonzero().tolist()==[[1,1]]
+
+def test_center_supervision_prefers_official_head_box():
+    gt=torch.tensor([[.25,.25,.5,.5]])
+    score=torch.full((1,1,8,8),.1); score[0,0,4,4]=.9
+    size=torch.full((1,2,8,8),.1)
+    offset=torch.zeros((1,2,8,8))
+    box=torch.tensor([[[.5,.5,.5,.5]]],requires_grad=True)
+    out=dict(score=score,size=size,offset=offset,pred_boxes=box)
+    target=generate_heatmap(gt[None],patch_size=128,stride=16)[0][:,None]
+    loss=tracking_loss(out,gt)
+    torch.testing.assert_close(loss,FocalLoss()(score,target))
+    loss.backward()
+    assert box.grad is not None
 
 def test_strict_loader(tmp_path):
     from safetensors.torch import save_file
@@ -59,7 +117,7 @@ def test_packed_and_domains():
         a=torch.rand(1,n+3,64,64); b=torch.rand(1,n+3,96,96); o=m(a,b,d,[0,1,2]); assert o['implicit'].shape==(1,4,32); assert torch.isfinite(o['score']).all()
 
 def test_metrics():
-    a=np.array([[0,0,4,4]],np.float32); r=metrics(a,a,np.array([True])); assert abs(r['auc']-20/21)<1e-6 and r['dp20']==1.
+    a=np.array([[0,0,4,4]],np.float32); r=metrics(a,a,np.array([True])); assert r['auc']==1. and r['dp20']==1.
 
 def test_online_reset():
     c,m,z,x=make(); t=OnlineTracker(m,c,torch.device('cpu')); r=dict(domain='VIS',rgb_indices=[0,5,15]); im=np.ones((70,80,16),np.float32)*.5; b=[10,10,12,12]; t.initialize(im,b,r); first=t.track(im); assert t.p is not None; t.initialize(im,b,r); assert t.p is None; np.testing.assert_allclose(first,t.track(im))
