@@ -24,6 +24,11 @@ def giou(a,b):
     return inter/union.clamp_min(1e-6)-(enc-union)/enc.clamp_min(1e-6)
 
 def tracking_loss(out,gt):
+    parts = tracking_loss_parts(out, gt)
+    return parts['total']
+
+
+def tracking_loss_parts(out,gt):
     """DaSSP/OSTrack CENTER supervision for normalized xywh ground truth."""
     score=out['score'].float()
     if score.ndim!=4 or score.shape[1]!=1 or score.shape[-1]!=score.shape[-2]:
@@ -52,4 +57,5 @@ def tracking_loss(out,gt):
     gt_xyxy=torch.cat((gt[:,:2],gt[:,:2]+gt[:,2:]),1).clamp(0,1)
     l1=F.l1_loss(pred_xyxy,gt_xyxy)
     giou_loss=(1-giou(pred,torch.cat((gt_xyxy[:,:2],gt_xyxy[:,2:]-gt_xyxy[:,:2]),1))).mean()
-    return focal+5*l1+2*giou_loss
+    return {'focal': focal, 'l1': l1, 'giou': giou_loss,
+            'total': focal+5*l1+2*giou_loss}

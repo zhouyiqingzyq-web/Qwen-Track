@@ -16,6 +16,8 @@ DaSSP 源码来自 `hscv/DaSSP-Net` 本地 checkout `dd78e70e9abd1b3f340d4428199
 
 `dassp_local_derivative.pth` 内部记录 `provenance = "local derivative, not author DaSSP-Net"`，其来源是 HyperDasspSMP 的本地时序实验 checkpoint，抽取后仅保留了 496 个当前 DaSSP/ViPT 网络参数。它已在复制的 `build_viptrack` 模型上通过 `strict=True` 装载。因此它可用于**程序联调起点**，不能标为 DaSSP-Net 作者发布的 HOT 基线或正式论文复现权重。若获取作者权重，应核对源码版本、域和参数键，再改 `configs/hot.yaml` 的 `model.dassp.checkpoint`。
 
+2026-12-10 进一步核对：该权重的 `source` 元数据指向 `HyperDasspSMP/DaSSP-Net/output/output_spm_query_tmoe_rgb_ep07_init_3t4s_in2_noacc/.../all_ViPTrack_ep0014.pth.tar`。其 YAML 使用 `HSI_train_all`，本地 `hsi_dir` 指向 HOT2023 `training`，但该实验又从 epoch 7 模型 warm start，后者再使用 `pretrained_model/odtrack_direct_rgb_3t2s_ep0020.pth.tar`。最早初始化和历史配置尚未逐级审计；且已在原始 `training/VIS/car5` 与官方测试 `validation/VIS/pedestrain` 之间确认 71 帧输入完全相同。**因此这条已知使用原始 training 的权重链不能用作无测试污染初始化**。HOT2023 `validation` 在本任务中是官方测试集，不得用于训练期选模。
+
 `ViPT_all_init.tar` 也含 `net`，但与当前 DaSSP 模型相比，缺少 254 个键、额外包含 330 个键，主要差异在 HSI prompt/patch 参数；故未把它配置为默认 checkpoint。
 
 | 文件 | SHA256 |

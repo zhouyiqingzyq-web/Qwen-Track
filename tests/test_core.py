@@ -2,12 +2,39 @@ import json
 import numpy as np
 import torch
 from qhst.data import crop,map_back,read_cube,read_manifest,SparseHOT
-from qhst.foundation import pack_patches,unshuffle,spatial_positions,load_prefix
+from qhst.foundation import pack_patches,unshuffle,spatial_positions,load_prefix,read_preprocessor_config
 from qhst.engine import read_cfg,metrics,OnlineTracker
 from qhst.model import TrackerNet, down, up
 from qhst.loss import tracking_loss
 from lib.utils.focal_loss import FocalLoss
 from lib.utils.heapmap_utils import generate_heatmap
+
+
+def test_heatmap_boundary_centers_keep_positive_peak():
+    boxes = torch.tensor([[[.95, .35, .1, .2], [0., 0., .02, .02]]])
+    heat = generate_heatmap(boxes, patch_size=256, stride=16)[0]
+    assert heat.shape == (2, 16, 16)
+    assert heat[0, 7, 15] == 1
+    assert heat[1, 0, 0] == 1
+    assert (heat.flatten(1).amax(1) == 1).all()
+
+
+def test_qwen_preprocessor_requires_official_geometry_and_statistics(tmp_path):
+    from types import SimpleNamespace
+    import pytest
+    vision = SimpleNamespace(patch_size=16, temporal_patch_size=2, spatial_merge_size=2)
+    with pytest.raises(FileNotFoundError, match="preprocessor_config"):
+        read_preprocessor_config(tmp_path, vision)
+    path = tmp_path / "preprocessor_config.json"
+    params = dict(patch_size=16, temporal_patch_size=2, merge_size=2,
+                  processor_class="Qwen3VLProcessor", image_processor_type="Qwen2VLImageProcessorFast",
+                  image_mean=[.5] * 3, image_std=[.5] * 3)
+    path.write_text(json.dumps(params))
+    assert read_preprocessor_config(tmp_path, vision)["image_mean"] == [.5] * 3
+    del params["image_std"]
+    path.write_text(json.dumps(params))
+    with pytest.raises(ValueError, match="image_std"):
+        read_preprocessor_config(tmp_path, vision)
 
 def test_patch_order():
     x=torch.arange(16.).reshape(1,1,4,4); p,g=pack_patches(x,p=1,m=2,t=2)
@@ -17,6 +44,25 @@ def test_patch_order():
 
 def test_positions():
     p=spatial_positions(2,2,2,3,3,4,'cpu'); assert p.shape==(4,2,21); assert torch.equal(p[0,0],torch.arange(21)); assert p[1,0,:4].unique().numel()==1
+
+def test_batched_patch_order_and_tracking_state_isolation():
+    from qhst.config import read_cfg
+    cfg=read_cfg('configs/smoke.yaml'); torch.manual_seed(31)
+    model=TrackerNet(cfg).eval()
+    z=torch.rand(2,16,64,64); x=torch.rand(2,16,96,96)
+    previous=torch.randn(2,4,model.d)
+    patches,grid=pack_patches(torch.stack([torch.zeros(3,32,32),torch.ones(3,32,32)]))
+    assert grid.tolist()==[[1,2,2],[1,2,2]]
+    assert (patches[:4]==0).all() and (patches[4:]==1).all()
+    with torch.no_grad():
+        together=model(z,x,'VIS',[0,5,15],previous)
+        separate=[model(z[i:i+1],x[i:i+1],'VIS',[0,5,15],previous[i:i+1]) for i in range(2)]
+    for key in ('score','size','offset','implicit'):
+        for i in range(2):
+            torch.testing.assert_close(together[key][i:i+1],separate[i][key],atol=1e-5,rtol=1e-5)
+    altered=previous.clone(); altered[1].add_(100)
+    with torch.no_grad(): changed=model(z,x,'VIS',[0,5,15],altered)
+    torch.testing.assert_close(changed['score'][0],together['score'][0],atol=1e-5,rtol=1e-5)
 
 def test_model_grid_and_input_contracts():
     import pytest
@@ -118,6 +164,9 @@ def test_packed_and_domains():
 
 def test_metrics():
     a=np.array([[0,0,4,4]],np.float32); r=metrics(a,a,np.array([True])); assert r['auc']==1. and r['dp20']==1.
+    assert len(r['precision']) == 51 and r['precision'][0] == 1.0
+    shifted = metrics(a + np.array([[20, 0, 0, 0]], np.float32), a, np.array([True]))
+    assert shifted['precision'][19] == 0.0 and shifted['precision'][20] == 1.0
 
 def test_online_reset():
     c,m,z,x=make(); t=OnlineTracker(m,c,torch.device('cpu')); r=dict(domain='VIS',rgb_indices=[0,5,15]); im=np.ones((70,80,16),np.float32)*.5; b=[10,10,12,12]; t.initialize(im,b,r); first=t.track(im); assert t.p is not None; t.initialize(im,b,r); assert t.p is None; np.testing.assert_allclose(first,t.track(im))

@@ -75,14 +75,18 @@ class TrackerNet(nn.Module):
             raise ValueError('Template and search must be square with sides divisible by 32')
         if previous is not None and previous.shape!=(x.shape[0],self.k,self.d): raise ValueError('Invalid implicit feature shape')
         if previous is not None and previous.device!=x.device: raise ValueError('Implicit feature device mismatch')
-        if template_cache is not None and not self.use_vision: raise ValueError('Template cache requires vision')
+        if template_cache is not None and not (self.use_vision and (self.use_context or self.propagate)):
+            raise ValueError('Template cache requires an active template vision path')
         zn,rz=self.split_input(z,domain,rgb_indices); xn,rx=self.split_input(x,domain,rgb_indices)
         fz,fx=self.native(zn,xn,rgb_indices,domain,(rz,rx)); b=x.shape[0]; zh=z.shape[-1]//16; xh=x.shape[-1]//16
         native_fz,native_fx=fz,fx
         p=None
         if self.use_vision:
-            zl,zm,zd=template_cache if template_cache is not None else self.encode_view(z,domain,rgb_indices); xl,xm,xd=self.encode_view(x,domain,rgb_indices)
-            fz,fx=self.fuse(fz,zl),self.fuse(fx,xl)
+            if self.use_context or self.propagate:
+                zl,zm,zd=template_cache if template_cache is not None else self.encode_view(z,domain,rgb_indices)
+                fz=self.fuse(fz,zl)
+            xl,xm,xd=self.encode_view(x,domain,rgb_indices)
+            fx=self.fuse(fx,xl)
         if self.use_context:
             if self.spectral_condition:
                 condition_z,condition_x=(native_fz,native_fx) if self.condition_source=='native' else (fz,fx)

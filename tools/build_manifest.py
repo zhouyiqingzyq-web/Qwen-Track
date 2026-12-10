@@ -48,6 +48,9 @@ def parser():
     p.add_argument("--root", required=True, help="Domain/split root containing sequence directories")
     p.add_argument("--out", required=True)
     p.add_argument("--domain", required=True)
+    p.add_argument("--source-split", choices=("train", "test"),
+                   help="Explicit protocol role; HOT2023 validation directory is the official test split")
+    p.add_argument("--name-prefix", default="", help="Explicit split label before sequence name, e.g. train_ or val_")
     p.add_argument("--bands", type=int, required=True)
     p.add_argument("--layout", choices=("CHW", "HWC", "CHW_RGB_HSI", "HWC_RGB_HSI", "mosaic"), required=True)
     p.add_argument("--divisor", type=float, required=True)
@@ -80,6 +83,8 @@ def main(argv=None):
         raise ValueError("Packed RGB+HSI layout cannot also use separate RGB frames")
     if not np.isfinite(a.box_scale) or a.box_scale <= 0:
         raise ValueError("--box-scale must be positive and finite")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]*", a.name_prefix):
+        raise ValueError("--name-prefix must contain only safe filename characters")
     root = Path(a.root).resolve()
     rgb_root = Path(a.rgb_root).resolve() if a.rgb_root else None
     rows = []
@@ -102,7 +107,8 @@ def main(argv=None):
         boxes *= a.box_scale
         if a.floor_box_after_scale:
             boxes = np.floor(boxes)
-        row = {"name": safe_name(a.domain, sequence.name), "domain": a.domain,
+        row = {"name": safe_name(a.domain, a.name_prefix + sequence.name),
+               "source_sequence": sequence.name, "domain": a.domain,
                "bands": a.bands, "layout": a.layout, "divisor": a.divisor,
                "normalization": a.normalization, "rgb_indices": a.rgb_indices,
                "frames": [str(frame) for frame in frames], "boxes": boxes.tolist(),
@@ -110,6 +116,8 @@ def main(argv=None):
                                 "delimiter": a.delimiter,
                                 "floor_after_scale": a.floor_box_after_scale,
                                 "truncated_unlabelled_tail": len(frames) != len(full_frames)}}
+        if a.source_split is not None:
+            row["source_split"] = a.source_split
         if rgb_root is not None:
             rgb_sequence = rgb_root / sequence.name
             rgb_frames = sorted(rgb_sequence.glob(a.rgb_frames), key=natural)

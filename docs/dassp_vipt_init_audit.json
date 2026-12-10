@@ -1,0 +1,3163 @@
+{
+  "source": "/data/zhouyiqing/tmp/HyperDasspSMP/DaSSP-Net/pretrained_model/ViPT_all.tar",
+  "source_sha256": "9bbc343b7df1e3e0da779932131cdab6885795646d3b9bc70fa1f36c5bb14b30",
+  "bundled_config": "lib/config/vipt/deep_all.yaml",
+  "seed_for_new_hsi_parameters": 17,
+  "source_count": 572,
+  "current_count": 496,
+  "inherited": {
+    "backbone.blocks.0.attn.proj.bias": [
+      768
+    ],
+    "backbone.blocks.0.attn.proj.weight": [
+      768,
+      768
+    ],
+    "backbone.blocks.0.attn.qkv.bias": [
+      2304
+    ],
+    "backbone.blocks.0.attn.qkv.weight": [
+      2304,
+      768
+    ],
+    "backbone.blocks.0.mlp.fc1.bias": [
+      3072
+    ],
+    "backbone.blocks.0.mlp.fc1.weight": [
+      3072,
+      768
+    ],
+    "backbone.blocks.0.mlp.fc2.bias": [
+      768
+    ],
+    "backbone.blocks.0.mlp.fc2.weight": [
+      768,
+      3072
+    ],
+    "backbone.blocks.0.norm1.bias": [
+      768
+    ],
+    "backbone.blocks.0.norm1.weight": [
+      768
+    ],
+    "backbone.blocks.0.norm2.bias": [
+      768
+    ],
+    "backbone.blocks.0.norm2.weight": [
+      768
+    ],
+    "backbone.blocks.1.attn.proj.bias": [
+      768
+    ],
+    "backbone.blocks.1.attn.proj.weight": [
+      768,
+      768
+    ],
+    "backbone.blocks.1.attn.qkv.bias": [
+      2304
+    ],
+    "backbone.blocks.1.attn.qkv.weight": [
+      2304,
+      768
+    ],
+    "backbone.blocks.1.mlp.fc1.bias": [
+      3072
+    ],
+    "backbone.blocks.1.mlp.fc1.weight": [
+      3072,
+      768
+    ],
+    "backbone.blocks.1.mlp.fc2.bias": [
+      768
+    ],
+    "backbone.blocks.1.mlp.fc2.weight": [
+      768,
+      3072
+    ],
+    "backbone.blocks.1.norm1.bias": [
+      768
+    ],
+    "backbone.blocks.1.norm1.weight": [
+      768
+    ],
+    "backbone.blocks.1.norm2.bias": [
+      768
+    ],
+    "backbone.blocks.1.norm2.weight": [
+      768
+    ],
+    "backbone.blocks.10.attn.proj.bias": [
+      768
+    ],
+    "backbone.blocks.10.attn.proj.weight": [
+      768,
+      768
+    ],
+    "backbone.blocks.10.attn.qkv.bias": [
+      2304
+    ],
+    "backbone.blocks.10.attn.qkv.weight": [
+      2304,
+      768
+    ],
+    "backbone.blocks.10.mlp.fc1.bias": [
+      3072
+    ],
+    "backbone.blocks.10.mlp.fc1.weight": [
+      3072,
+      768
+    ],
+    "backbone.blocks.10.mlp.fc2.bias": [
+      768
+    ],
+    "backbone.blocks.10.mlp.fc2.weight": [
+      768,
+      3072
+    ],
+    "backbone.blocks.10.norm1.bias": [
+      768
+    ],
+    "backbone.blocks.10.norm1.weight": [
+      768
+    ],
+    "backbone.blocks.10.norm2.bias": [
+      768
+    ],
+    "backbone.blocks.10.norm2.weight": [
+      768
+    ],
+    "backbone.blocks.11.attn.proj.bias": [
+      768
+    ],
+    "backbone.blocks.11.attn.proj.weight": [
+      768,
+      768
+    ],
+    "backbone.blocks.11.attn.qkv.bias": [
+      2304
+    ],
+    "backbone.blocks.11.attn.qkv.weight": [
+      2304,
+      768
+    ],
+    "backbone.blocks.11.mlp.fc1.bias": [
+      3072
+    ],
+    "backbone.blocks.11.mlp.fc1.weight": [
+      3072,
+      768
+    ],
+    "backbone.blocks.11.mlp.fc2.bias": [
+      768
+    ],
+    "backbone.blocks.11.mlp.fc2.weight": [
+      768,
+      3072
+    ],
+    "backbone.blocks.11.norm1.bias": [
+      768
+    ],
+    "backbone.blocks.11.norm1.weight": [
+      768
+    ],
+    "backbone.blocks.11.norm2.bias": [
+      768
+    ],
+    "backbone.blocks.11.norm2.weight": [
+      768
+    ],
+    "backbone.blocks.2.attn.proj.bias": [
+      768
+    ],
+    "backbone.blocks.2.attn.proj.weight": [
+      768,
+      768
+    ],
+    "backbone.blocks.2.attn.qkv.bias": [
+      2304
+    ],
+    "backbone.blocks.2.attn.qkv.weight": [
+      2304,
+      768
+    ],
+    "backbone.blocks.2.mlp.fc1.bias": [
+      3072
+    ],
+    "backbone.blocks.2.mlp.fc1.weight": [
+      3072,
+      768
+    ],
+    "backbone.blocks.2.mlp.fc2.bias": [
+      768
+    ],
+    "backbone.blocks.2.mlp.fc2.weight": [
+      768,
+      3072
+    ],
+    "backbone.blocks.2.norm1.bias": [
+      768
+    ],
+    "backbone.blocks.2.norm1.weight": [
+      768
+    ],
+    "backbone.blocks.2.norm2.bias": [
+      768
+    ],
+    "backbone.blocks.2.norm2.weight": [
+      768
+    ],
+    "backbone.blocks.3.attn.proj.bias": [
+      768
+    ],
+    "backbone.blocks.3.attn.proj.weight": [
+      768,
+      768
+    ],
+    "backbone.blocks.3.attn.qkv.bias": [
+      2304
+    ],
+    "backbone.blocks.3.attn.qkv.weight": [
+      2304,
+      768
+    ],
+    "backbone.blocks.3.mlp.fc1.bias": [
+      3072
+    ],
+    "backbone.blocks.3.mlp.fc1.weight": [
+      3072,
+      768
+    ],
+    "backbone.blocks.3.mlp.fc2.bias": [
+      768
+    ],
+    "backbone.blocks.3.mlp.fc2.weight": [
+      768,
+      3072
+    ],
+    "backbone.blocks.3.norm1.bias": [
+      768
+    ],
+    "backbone.blocks.3.norm1.weight": [
+      768
+    ],
+    "backbone.blocks.3.norm2.bias": [
+      768
+    ],
+    "backbone.blocks.3.norm2.weight": [
+      768
+    ],
+    "backbone.blocks.4.attn.proj.bias": [
+      768
+    ],
+    "backbone.blocks.4.attn.proj.weight": [
+      768,
+      768
+    ],
+    "backbone.blocks.4.attn.qkv.bias": [
+      2304
+    ],
+    "backbone.blocks.4.attn.qkv.weight": [
+      2304,
+      768
+    ],
+    "backbone.blocks.4.mlp.fc1.bias": [
+      3072
+    ],
+    "backbone.blocks.4.mlp.fc1.weight": [
+      3072,
+      768
+    ],
+    "backbone.blocks.4.mlp.fc2.bias": [
+      768
+    ],
+    "backbone.blocks.4.mlp.fc2.weight": [
+      768,
+      3072
+    ],
+    "backbone.blocks.4.norm1.bias": [
+      768
+    ],
+    "backbone.blocks.4.norm1.weight": [
+      768
+    ],
+    "backbone.blocks.4.norm2.bias": [
+      768
+    ],
+    "backbone.blocks.4.norm2.weight": [
+      768
+    ],
+    "backbone.blocks.5.attn.proj.bias": [
+      768
+    ],
+    "backbone.blocks.5.attn.proj.weight": [
+      768,
+      768
+    ],
+    "backbone.blocks.5.attn.qkv.bias": [
+      2304
+    ],
+    "backbone.blocks.5.attn.qkv.weight": [
+      2304,
+      768
+    ],
+    "backbone.blocks.5.mlp.fc1.bias": [
+      3072
+    ],
+    "backbone.blocks.5.mlp.fc1.weight": [
+      3072,
+      768
+    ],
+    "backbone.blocks.5.mlp.fc2.bias": [
+      768
+    ],
+    "backbone.blocks.5.mlp.fc2.weight": [
+      768,
+      3072
+    ],
+    "backbone.blocks.5.norm1.bias": [
+      768
+    ],
+    "backbone.blocks.5.norm1.weight": [
+      768
+    ],
+    "backbone.blocks.5.norm2.bias": [
+      768
+    ],
+    "backbone.blocks.5.norm2.weight": [
+      768
+    ],
+    "backbone.blocks.6.attn.proj.bias": [
+      768
+    ],
+    "backbone.blocks.6.attn.proj.weight": [
+      768,
+      768
+    ],
+    "backbone.blocks.6.attn.qkv.bias": [
+      2304
+    ],
+    "backbone.blocks.6.attn.qkv.weight": [
+      2304,
+      768
+    ],
+    "backbone.blocks.6.mlp.fc1.bias": [
+      3072
+    ],
+    "backbone.blocks.6.mlp.fc1.weight": [
+      3072,
+      768
+    ],
+    "backbone.blocks.6.mlp.fc2.bias": [
+      768
+    ],
+    "backbone.blocks.6.mlp.fc2.weight": [
+      768,
+      3072
+    ],
+    "backbone.blocks.6.norm1.bias": [
+      768
+    ],
+    "backbone.blocks.6.norm1.weight": [
+      768
+    ],
+    "backbone.blocks.6.norm2.bias": [
+      768
+    ],
+    "backbone.blocks.6.norm2.weight": [
+      768
+    ],
+    "backbone.blocks.7.attn.proj.bias": [
+      768
+    ],
+    "backbone.blocks.7.attn.proj.weight": [
+      768,
+      768
+    ],
+    "backbone.blocks.7.attn.qkv.bias": [
+      2304
+    ],
+    "backbone.blocks.7.attn.qkv.weight": [
+      2304,
+      768
+    ],
+    "backbone.blocks.7.mlp.fc1.bias": [
+      3072
+    ],
+    "backbone.blocks.7.mlp.fc1.weight": [
+      3072,
+      768
+    ],
+    "backbone.blocks.7.mlp.fc2.bias": [
+      768
+    ],
+    "backbone.blocks.7.mlp.fc2.weight": [
+      768,
+      3072
+    ],
+    "backbone.blocks.7.norm1.bias": [
+      768
+    ],
+    "backbone.blocks.7.norm1.weight": [
+      768
+    ],
+    "backbone.blocks.7.norm2.bias": [
+      768
+    ],
+    "backbone.blocks.7.norm2.weight": [
+      768
+    ],
+    "backbone.blocks.8.attn.proj.bias": [
+      768
+    ],
+    "backbone.blocks.8.attn.proj.weight": [
+      768,
+      768
+    ],
+    "backbone.blocks.8.attn.qkv.bias": [
+      2304
+    ],
+    "backbone.blocks.8.attn.qkv.weight": [
+      2304,
+      768
+    ],
+    "backbone.blocks.8.mlp.fc1.bias": [
+      3072
+    ],
+    "backbone.blocks.8.mlp.fc1.weight": [
+      3072,
+      768
+    ],
+    "backbone.blocks.8.mlp.fc2.bias": [
+      768
+    ],
+    "backbone.blocks.8.mlp.fc2.weight": [
+      768,
+      3072
+    ],
+    "backbone.blocks.8.norm1.bias": [
+      768
+    ],
+    "backbone.blocks.8.norm1.weight": [
+      768
+    ],
+    "backbone.blocks.8.norm2.bias": [
+      768
+    ],
+    "backbone.blocks.8.norm2.weight": [
+      768
+    ],
+    "backbone.blocks.9.attn.proj.bias": [
+      768
+    ],
+    "backbone.blocks.9.attn.proj.weight": [
+      768,
+      768
+    ],
+    "backbone.blocks.9.attn.qkv.bias": [
+      2304
+    ],
+    "backbone.blocks.9.attn.qkv.weight": [
+      2304,
+      768
+    ],
+    "backbone.blocks.9.mlp.fc1.bias": [
+      3072
+    ],
+    "backbone.blocks.9.mlp.fc1.weight": [
+      3072,
+      768
+    ],
+    "backbone.blocks.9.mlp.fc2.bias": [
+      768
+    ],
+    "backbone.blocks.9.mlp.fc2.weight": [
+      768,
+      3072
+    ],
+    "backbone.blocks.9.norm1.bias": [
+      768
+    ],
+    "backbone.blocks.9.norm1.weight": [
+      768
+    ],
+    "backbone.blocks.9.norm2.bias": [
+      768
+    ],
+    "backbone.blocks.9.norm2.weight": [
+      768
+    ],
+    "backbone.cls_token": [
+      1,
+      1,
+      768
+    ],
+    "backbone.norm.bias": [
+      768
+    ],
+    "backbone.norm.weight": [
+      768
+    ],
+    "backbone.patch_embed.proj.bias": [
+      768
+    ],
+    "backbone.patch_embed.proj.weight": [
+      768,
+      3,
+      16,
+      16
+    ],
+    "backbone.pos_embed": [
+      1,
+      197,
+      768
+    ],
+    "backbone.pos_embed_x": [
+      1,
+      256,
+      768
+    ],
+    "backbone.pos_embed_z": [
+      1,
+      64,
+      768
+    ],
+    "box_head.conv1_ctr.0.bias": [
+      256
+    ],
+    "box_head.conv1_ctr.0.weight": [
+      256,
+      768,
+      3,
+      3
+    ],
+    "box_head.conv1_ctr.1.bias": [
+      256
+    ],
+    "box_head.conv1_ctr.1.num_batches_tracked": [],
+    "box_head.conv1_ctr.1.running_mean": [
+      256
+    ],
+    "box_head.conv1_ctr.1.running_var": [
+      256
+    ],
+    "box_head.conv1_ctr.1.weight": [
+      256
+    ],
+    "box_head.conv1_offset.0.bias": [
+      256
+    ],
+    "box_head.conv1_offset.0.weight": [
+      256,
+      768,
+      3,
+      3
+    ],
+    "box_head.conv1_offset.1.bias": [
+      256
+    ],
+    "box_head.conv1_offset.1.num_batches_tracked": [],
+    "box_head.conv1_offset.1.running_mean": [
+      256
+    ],
+    "box_head.conv1_offset.1.running_var": [
+      256
+    ],
+    "box_head.conv1_offset.1.weight": [
+      256
+    ],
+    "box_head.conv1_size.0.bias": [
+      256
+    ],
+    "box_head.conv1_size.0.weight": [
+      256,
+      768,
+      3,
+      3
+    ],
+    "box_head.conv1_size.1.bias": [
+      256
+    ],
+    "box_head.conv1_size.1.num_batches_tracked": [],
+    "box_head.conv1_size.1.running_mean": [
+      256
+    ],
+    "box_head.conv1_size.1.running_var": [
+      256
+    ],
+    "box_head.conv1_size.1.weight": [
+      256
+    ],
+    "box_head.conv2_ctr.0.bias": [
+      128
+    ],
+    "box_head.conv2_ctr.0.weight": [
+      128,
+      256,
+      3,
+      3
+    ],
+    "box_head.conv2_ctr.1.bias": [
+      128
+    ],
+    "box_head.conv2_ctr.1.num_batches_tracked": [],
+    "box_head.conv2_ctr.1.running_mean": [
+      128
+    ],
+    "box_head.conv2_ctr.1.running_var": [
+      128
+    ],
+    "box_head.conv2_ctr.1.weight": [
+      128
+    ],
+    "box_head.conv2_offset.0.bias": [
+      128
+    ],
+    "box_head.conv2_offset.0.weight": [
+      128,
+      256,
+      3,
+      3
+    ],
+    "box_head.conv2_offset.1.bias": [
+      128
+    ],
+    "box_head.conv2_offset.1.num_batches_tracked": [],
+    "box_head.conv2_offset.1.running_mean": [
+      128
+    ],
+    "box_head.conv2_offset.1.running_var": [
+      128
+    ],
+    "box_head.conv2_offset.1.weight": [
+      128
+    ],
+    "box_head.conv2_size.0.bias": [
+      128
+    ],
+    "box_head.conv2_size.0.weight": [
+      128,
+      256,
+      3,
+      3
+    ],
+    "box_head.conv2_size.1.bias": [
+      128
+    ],
+    "box_head.conv2_size.1.num_batches_tracked": [],
+    "box_head.conv2_size.1.running_mean": [
+      128
+    ],
+    "box_head.conv2_size.1.running_var": [
+      128
+    ],
+    "box_head.conv2_size.1.weight": [
+      128
+    ],
+    "box_head.conv3_ctr.0.bias": [
+      64
+    ],
+    "box_head.conv3_ctr.0.weight": [
+      64,
+      128,
+      3,
+      3
+    ],
+    "box_head.conv3_ctr.1.bias": [
+      64
+    ],
+    "box_head.conv3_ctr.1.num_batches_tracked": [],
+    "box_head.conv3_ctr.1.running_mean": [
+      64
+    ],
+    "box_head.conv3_ctr.1.running_var": [
+      64
+    ],
+    "box_head.conv3_ctr.1.weight": [
+      64
+    ],
+    "box_head.conv3_offset.0.bias": [
+      64
+    ],
+    "box_head.conv3_offset.0.weight": [
+      64,
+      128,
+      3,
+      3
+    ],
+    "box_head.conv3_offset.1.bias": [
+      64
+    ],
+    "box_head.conv3_offset.1.num_batches_tracked": [],
+    "box_head.conv3_offset.1.running_mean": [
+      64
+    ],
+    "box_head.conv3_offset.1.running_var": [
+      64
+    ],
+    "box_head.conv3_offset.1.weight": [
+      64
+    ],
+    "box_head.conv3_size.0.bias": [
+      64
+    ],
+    "box_head.conv3_size.0.weight": [
+      64,
+      128,
+      3,
+      3
+    ],
+    "box_head.conv3_size.1.bias": [
+      64
+    ],
+    "box_head.conv3_size.1.num_batches_tracked": [],
+    "box_head.conv3_size.1.running_mean": [
+      64
+    ],
+    "box_head.conv3_size.1.running_var": [
+      64
+    ],
+    "box_head.conv3_size.1.weight": [
+      64
+    ],
+    "box_head.conv4_ctr.0.bias": [
+      32
+    ],
+    "box_head.conv4_ctr.0.weight": [
+      32,
+      64,
+      3,
+      3
+    ],
+    "box_head.conv4_ctr.1.bias": [
+      32
+    ],
+    "box_head.conv4_ctr.1.num_batches_tracked": [],
+    "box_head.conv4_ctr.1.running_mean": [
+      32
+    ],
+    "box_head.conv4_ctr.1.running_var": [
+      32
+    ],
+    "box_head.conv4_ctr.1.weight": [
+      32
+    ],
+    "box_head.conv4_offset.0.bias": [
+      32
+    ],
+    "box_head.conv4_offset.0.weight": [
+      32,
+      64,
+      3,
+      3
+    ],
+    "box_head.conv4_offset.1.bias": [
+      32
+    ],
+    "box_head.conv4_offset.1.num_batches_tracked": [],
+    "box_head.conv4_offset.1.running_mean": [
+      32
+    ],
+    "box_head.conv4_offset.1.running_var": [
+      32
+    ],
+    "box_head.conv4_offset.1.weight": [
+      32
+    ],
+    "box_head.conv4_size.0.bias": [
+      32
+    ],
+    "box_head.conv4_size.0.weight": [
+      32,
+      64,
+      3,
+      3
+    ],
+    "box_head.conv4_size.1.bias": [
+      32
+    ],
+    "box_head.conv4_size.1.num_batches_tracked": [],
+    "box_head.conv4_size.1.running_mean": [
+      32
+    ],
+    "box_head.conv4_size.1.running_var": [
+      32
+    ],
+    "box_head.conv4_size.1.weight": [
+      32
+    ],
+    "box_head.conv5_ctr.bias": [
+      1
+    ],
+    "box_head.conv5_ctr.weight": [
+      1,
+      32,
+      1,
+      1
+    ],
+    "box_head.conv5_offset.bias": [
+      2
+    ],
+    "box_head.conv5_offset.weight": [
+      2,
+      32,
+      1,
+      1
+    ],
+    "box_head.conv5_size.bias": [
+      2
+    ],
+    "box_head.conv5_size.weight": [
+      2,
+      32,
+      1,
+      1
+    ]
+  },
+  "new_random_trainable": {
+    "backbone.patch_embed_prompt_hsi.proj.bias": [
+      768
+    ],
+    "backbone.patch_embed_prompt_hsi.proj.weight": [
+      768,
+      1,
+      3,
+      16,
+      16
+    ],
+    "backbone.prompt_hsi_blocks_new.0.fusionModuleArr.conv0_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.0.fusionModuleArr.conv0_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.0.fusionModuleArr.conv0_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.0.fusionModuleArr.conv1_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.0.fusionModuleArr.conv1_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.0.fusionModuleArr.conv1_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.0.fusionModuleArr.conv1x1.weight": [
+      768,
+      8
+    ],
+    "backbone.prompt_hsi_blocks_new.0.proj3d.conv.conv1.weight": [
+      6,
+      768,
+      1,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.0.proj3d.conv.conv2.weight": [
+      1536,
+      6,
+      3,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.1.fusionModuleArr.conv0_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.1.fusionModuleArr.conv0_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.1.fusionModuleArr.conv0_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.1.fusionModuleArr.conv1_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.1.fusionModuleArr.conv1_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.1.fusionModuleArr.conv1_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.1.fusionModuleArr.conv1x1.weight": [
+      768,
+      8
+    ],
+    "backbone.prompt_hsi_blocks_new.1.proj3d.conv.conv1.weight": [
+      6,
+      768,
+      1,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.1.proj3d.conv.conv2.weight": [
+      1536,
+      6,
+      3,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.10.fusionModuleArr.conv0_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.10.fusionModuleArr.conv0_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.10.fusionModuleArr.conv0_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.10.fusionModuleArr.conv1_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.10.fusionModuleArr.conv1_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.10.fusionModuleArr.conv1_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.10.fusionModuleArr.conv1x1.weight": [
+      768,
+      8
+    ],
+    "backbone.prompt_hsi_blocks_new.10.proj3d.conv.conv1.weight": [
+      6,
+      768,
+      1,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.10.proj3d.conv.conv2.weight": [
+      1536,
+      6,
+      3,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.11.fusionModuleArr.conv0_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.11.fusionModuleArr.conv0_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.11.fusionModuleArr.conv0_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.11.fusionModuleArr.conv1_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.11.fusionModuleArr.conv1_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.11.fusionModuleArr.conv1_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.11.fusionModuleArr.conv1x1.weight": [
+      768,
+      8
+    ],
+    "backbone.prompt_hsi_blocks_new.11.proj3d.conv.conv1.weight": [
+      6,
+      768,
+      1,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.11.proj3d.conv.conv2.weight": [
+      1536,
+      6,
+      3,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.2.fusionModuleArr.conv0_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.2.fusionModuleArr.conv0_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.2.fusionModuleArr.conv0_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.2.fusionModuleArr.conv1_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.2.fusionModuleArr.conv1_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.2.fusionModuleArr.conv1_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.2.fusionModuleArr.conv1x1.weight": [
+      768,
+      8
+    ],
+    "backbone.prompt_hsi_blocks_new.2.proj3d.conv.conv1.weight": [
+      6,
+      768,
+      1,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.2.proj3d.conv.conv2.weight": [
+      1536,
+      6,
+      3,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.3.fusionModuleArr.conv0_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.3.fusionModuleArr.conv0_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.3.fusionModuleArr.conv0_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.3.fusionModuleArr.conv1_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.3.fusionModuleArr.conv1_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.3.fusionModuleArr.conv1_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.3.fusionModuleArr.conv1x1.weight": [
+      768,
+      8
+    ],
+    "backbone.prompt_hsi_blocks_new.3.proj3d.conv.conv1.weight": [
+      6,
+      768,
+      1,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.3.proj3d.conv.conv2.weight": [
+      1536,
+      6,
+      3,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.4.fusionModuleArr.conv0_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.4.fusionModuleArr.conv0_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.4.fusionModuleArr.conv0_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.4.fusionModuleArr.conv1_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.4.fusionModuleArr.conv1_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.4.fusionModuleArr.conv1_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.4.fusionModuleArr.conv1x1.weight": [
+      768,
+      8
+    ],
+    "backbone.prompt_hsi_blocks_new.4.proj3d.conv.conv1.weight": [
+      6,
+      768,
+      1,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.4.proj3d.conv.conv2.weight": [
+      1536,
+      6,
+      3,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.5.fusionModuleArr.conv0_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.5.fusionModuleArr.conv0_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.5.fusionModuleArr.conv0_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.5.fusionModuleArr.conv1_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.5.fusionModuleArr.conv1_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.5.fusionModuleArr.conv1_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.5.fusionModuleArr.conv1x1.weight": [
+      768,
+      8
+    ],
+    "backbone.prompt_hsi_blocks_new.5.proj3d.conv.conv1.weight": [
+      6,
+      768,
+      1,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.5.proj3d.conv.conv2.weight": [
+      1536,
+      6,
+      3,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.6.fusionModuleArr.conv0_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.6.fusionModuleArr.conv0_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.6.fusionModuleArr.conv0_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.6.fusionModuleArr.conv1_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.6.fusionModuleArr.conv1_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.6.fusionModuleArr.conv1_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.6.fusionModuleArr.conv1x1.weight": [
+      768,
+      8
+    ],
+    "backbone.prompt_hsi_blocks_new.6.proj3d.conv.conv1.weight": [
+      6,
+      768,
+      1,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.6.proj3d.conv.conv2.weight": [
+      1536,
+      6,
+      3,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.7.fusionModuleArr.conv0_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.7.fusionModuleArr.conv0_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.7.fusionModuleArr.conv0_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.7.fusionModuleArr.conv1_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.7.fusionModuleArr.conv1_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.7.fusionModuleArr.conv1_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.7.fusionModuleArr.conv1x1.weight": [
+      768,
+      8
+    ],
+    "backbone.prompt_hsi_blocks_new.7.proj3d.conv.conv1.weight": [
+      6,
+      768,
+      1,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.7.proj3d.conv.conv2.weight": [
+      1536,
+      6,
+      3,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.8.fusionModuleArr.conv0_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.8.fusionModuleArr.conv0_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.8.fusionModuleArr.conv0_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.8.fusionModuleArr.conv1_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.8.fusionModuleArr.conv1_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.8.fusionModuleArr.conv1_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.8.fusionModuleArr.conv1x1.weight": [
+      768,
+      8
+    ],
+    "backbone.prompt_hsi_blocks_new.8.proj3d.conv.conv1.weight": [
+      6,
+      768,
+      1,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.8.proj3d.conv.conv2.weight": [
+      1536,
+      6,
+      3,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.9.fusionModuleArr.conv0_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.9.fusionModuleArr.conv0_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.9.fusionModuleArr.conv0_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.9.fusionModuleArr.conv1_k.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.9.fusionModuleArr.conv1_q.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.9.fusionModuleArr.conv1_v.weight": [
+      8,
+      768
+    ],
+    "backbone.prompt_hsi_blocks_new.9.fusionModuleArr.conv1x1.weight": [
+      768,
+      8
+    ],
+    "backbone.prompt_hsi_blocks_new.9.proj3d.conv.conv1.weight": [
+      6,
+      768,
+      1,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_blocks_new.9.proj3d.conv.conv2.weight": [
+      1536,
+      6,
+      3,
+      1,
+      1
+    ],
+    "backbone.prompt_hsi_norms_new.0.bns.0.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.0.bns.0.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.0.bns.1.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.0.bns.1.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.0.bns.2.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.0.bns.2.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.0.parallel_conv.0.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.0.parallel_conv.0.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.0.parallel_conv.1.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.0.parallel_conv.1.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.0.parallel_conv.2.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.0.parallel_conv.2.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.1.bns.0.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.1.bns.0.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.1.bns.1.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.1.bns.1.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.1.bns.2.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.1.bns.2.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.1.parallel_conv.0.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.1.parallel_conv.0.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.1.parallel_conv.1.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.1.parallel_conv.1.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.1.parallel_conv.2.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.1.parallel_conv.2.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.10.bns.0.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.10.bns.0.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.10.bns.1.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.10.bns.1.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.10.bns.2.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.10.bns.2.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.10.parallel_conv.0.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.10.parallel_conv.0.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.10.parallel_conv.1.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.10.parallel_conv.1.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.10.parallel_conv.2.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.10.parallel_conv.2.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.11.bns.0.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.11.bns.0.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.11.bns.1.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.11.bns.1.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.11.bns.2.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.11.bns.2.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.11.parallel_conv.0.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.11.parallel_conv.0.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.11.parallel_conv.1.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.11.parallel_conv.1.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.11.parallel_conv.2.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.11.parallel_conv.2.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.2.bns.0.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.2.bns.0.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.2.bns.1.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.2.bns.1.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.2.bns.2.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.2.bns.2.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.2.parallel_conv.0.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.2.parallel_conv.0.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.2.parallel_conv.1.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.2.parallel_conv.1.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.2.parallel_conv.2.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.2.parallel_conv.2.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.3.bns.0.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.3.bns.0.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.3.bns.1.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.3.bns.1.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.3.bns.2.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.3.bns.2.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.3.parallel_conv.0.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.3.parallel_conv.0.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.3.parallel_conv.1.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.3.parallel_conv.1.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.3.parallel_conv.2.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.3.parallel_conv.2.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.4.bns.0.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.4.bns.0.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.4.bns.1.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.4.bns.1.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.4.bns.2.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.4.bns.2.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.4.parallel_conv.0.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.4.parallel_conv.0.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.4.parallel_conv.1.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.4.parallel_conv.1.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.4.parallel_conv.2.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.4.parallel_conv.2.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.5.bns.0.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.5.bns.0.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.5.bns.1.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.5.bns.1.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.5.bns.2.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.5.bns.2.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.5.parallel_conv.0.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.5.parallel_conv.0.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.5.parallel_conv.1.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.5.parallel_conv.1.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.5.parallel_conv.2.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.5.parallel_conv.2.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.6.bns.0.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.6.bns.0.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.6.bns.1.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.6.bns.1.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.6.bns.2.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.6.bns.2.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.6.parallel_conv.0.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.6.parallel_conv.0.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.6.parallel_conv.1.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.6.parallel_conv.1.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.6.parallel_conv.2.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.6.parallel_conv.2.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.7.bns.0.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.7.bns.0.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.7.bns.1.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.7.bns.1.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.7.bns.2.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.7.bns.2.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.7.parallel_conv.0.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.7.parallel_conv.0.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.7.parallel_conv.1.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.7.parallel_conv.1.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.7.parallel_conv.2.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.7.parallel_conv.2.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.8.bns.0.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.8.bns.0.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.8.bns.1.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.8.bns.1.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.8.bns.2.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.8.bns.2.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.8.parallel_conv.0.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.8.parallel_conv.0.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.8.parallel_conv.1.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.8.parallel_conv.1.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.8.parallel_conv.2.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.8.parallel_conv.2.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.9.bns.0.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.9.bns.0.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.9.bns.1.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.9.bns.1.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.9.bns.2.bias": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.9.bns.2.weight": [
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.9.parallel_conv.0.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.9.parallel_conv.0.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.9.parallel_conv.1.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.9.parallel_conv.1.conv.1.weight": [
+      768,
+      12
+    ],
+    "backbone.prompt_hsi_norms_new.9.parallel_conv.2.conv.0.weight": [
+      12,
+      768
+    ],
+    "backbone.prompt_hsi_norms_new.9.parallel_conv.2.conv.1.weight": [
+      768,
+      12
+    ]
+  },
+  "source_only_incompatible_architecture": {
+    "backbone.patch_embed_prompt_nir.proj.bias": [
+      768
+    ],
+    "backbone.patch_embed_prompt_nir.proj.weight": [
+      768,
+      25,
+      16,
+      16
+    ],
+    "backbone.patch_embed_prompt_rednir.proj.bias": [
+      768
+    ],
+    "backbone.patch_embed_prompt_rednir.proj.weight": [
+      768,
+      15,
+      16,
+      16
+    ],
+    "backbone.patch_embed_prompt_vis.proj.bias": [
+      768
+    ],
+    "backbone.patch_embed_prompt_vis.proj.weight": [
+      768,
+      16,
+      16,
+      16
+    ],
+    "backbone.prompt_nir_blocks.0.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.0.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.0.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.0.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.0.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_nir_blocks.0.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.0.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_nir_blocks.1.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.1.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.1.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.1.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.1.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_nir_blocks.1.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.1.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_nir_blocks.10.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.10.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.10.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.10.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.10.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_nir_blocks.10.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.10.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_nir_blocks.11.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.11.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.11.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.11.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.11.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_nir_blocks.11.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.11.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_nir_blocks.2.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.2.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.2.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.2.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.2.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_nir_blocks.2.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.2.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_nir_blocks.3.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.3.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.3.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.3.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.3.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_nir_blocks.3.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.3.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_nir_blocks.4.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.4.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.4.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.4.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.4.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_nir_blocks.4.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.4.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_nir_blocks.5.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.5.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.5.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.5.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.5.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_nir_blocks.5.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.5.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_nir_blocks.6.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.6.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.6.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.6.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.6.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_nir_blocks.6.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.6.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_nir_blocks.7.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.7.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.7.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.7.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.7.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_nir_blocks.7.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.7.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_nir_blocks.8.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.8.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.8.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.8.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.8.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_nir_blocks.8.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.8.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_nir_blocks.9.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.9.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.9.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_nir_blocks.9.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.9.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_nir_blocks.9.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_nir_blocks.9.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_nir_norms.0.bias": [
+      768
+    ],
+    "backbone.prompt_nir_norms.0.weight": [
+      768
+    ],
+    "backbone.prompt_nir_norms.1.bias": [
+      768
+    ],
+    "backbone.prompt_nir_norms.1.weight": [
+      768
+    ],
+    "backbone.prompt_nir_norms.10.bias": [
+      768
+    ],
+    "backbone.prompt_nir_norms.10.weight": [
+      768
+    ],
+    "backbone.prompt_nir_norms.11.bias": [
+      768
+    ],
+    "backbone.prompt_nir_norms.11.weight": [
+      768
+    ],
+    "backbone.prompt_nir_norms.2.bias": [
+      768
+    ],
+    "backbone.prompt_nir_norms.2.weight": [
+      768
+    ],
+    "backbone.prompt_nir_norms.3.bias": [
+      768
+    ],
+    "backbone.prompt_nir_norms.3.weight": [
+      768
+    ],
+    "backbone.prompt_nir_norms.4.bias": [
+      768
+    ],
+    "backbone.prompt_nir_norms.4.weight": [
+      768
+    ],
+    "backbone.prompt_nir_norms.5.bias": [
+      768
+    ],
+    "backbone.prompt_nir_norms.5.weight": [
+      768
+    ],
+    "backbone.prompt_nir_norms.6.bias": [
+      768
+    ],
+    "backbone.prompt_nir_norms.6.weight": [
+      768
+    ],
+    "backbone.prompt_nir_norms.7.bias": [
+      768
+    ],
+    "backbone.prompt_nir_norms.7.weight": [
+      768
+    ],
+    "backbone.prompt_nir_norms.8.bias": [
+      768
+    ],
+    "backbone.prompt_nir_norms.8.weight": [
+      768
+    ],
+    "backbone.prompt_nir_norms.9.bias": [
+      768
+    ],
+    "backbone.prompt_nir_norms.9.weight": [
+      768
+    ],
+    "backbone.prompt_rednir_blocks.0.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.0.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.0.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.0.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.0.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_blocks.0.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.0.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_rednir_blocks.1.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.1.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.1.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.1.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.1.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_blocks.1.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.1.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_rednir_blocks.10.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.10.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.10.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.10.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.10.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_blocks.10.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.10.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_rednir_blocks.11.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.11.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.11.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.11.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.11.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_blocks.11.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.11.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_rednir_blocks.2.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.2.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.2.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.2.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.2.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_blocks.2.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.2.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_rednir_blocks.3.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.3.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.3.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.3.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.3.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_blocks.3.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.3.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_rednir_blocks.4.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.4.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.4.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.4.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.4.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_blocks.4.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.4.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_rednir_blocks.5.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.5.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.5.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.5.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.5.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_blocks.5.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.5.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_rednir_blocks.6.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.6.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.6.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.6.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.6.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_blocks.6.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.6.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_rednir_blocks.7.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.7.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.7.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.7.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.7.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_blocks.7.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.7.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_rednir_blocks.8.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.8.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.8.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.8.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.8.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_blocks.8.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.8.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_rednir_blocks.9.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.9.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.9.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_rednir_blocks.9.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.9.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_blocks.9.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_rednir_blocks.9.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_rednir_norms.0.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.0.weight": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.1.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.1.weight": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.10.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.10.weight": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.11.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.11.weight": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.2.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.2.weight": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.3.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.3.weight": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.4.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.4.weight": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.5.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.5.weight": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.6.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.6.weight": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.7.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.7.weight": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.8.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.8.weight": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.9.bias": [
+      768
+    ],
+    "backbone.prompt_rednir_norms.9.weight": [
+      768
+    ],
+    "backbone.prompt_vis_blocks.0.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.0.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.0.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.0.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.0.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_vis_blocks.0.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.0.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_vis_blocks.1.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.1.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.1.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.1.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.1.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_vis_blocks.1.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.1.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_vis_blocks.10.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.10.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.10.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.10.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.10.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_vis_blocks.10.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.10.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_vis_blocks.11.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.11.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.11.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.11.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.11.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_vis_blocks.11.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.11.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_vis_blocks.2.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.2.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.2.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.2.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.2.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_vis_blocks.2.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.2.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_vis_blocks.3.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.3.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.3.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.3.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.3.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_vis_blocks.3.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.3.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_vis_blocks.4.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.4.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.4.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.4.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.4.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_vis_blocks.4.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.4.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_vis_blocks.5.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.5.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.5.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.5.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.5.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_vis_blocks.5.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.5.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_vis_blocks.6.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.6.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.6.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.6.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.6.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_vis_blocks.6.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.6.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_vis_blocks.7.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.7.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.7.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.7.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.7.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_vis_blocks.7.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.7.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_vis_blocks.8.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.8.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.8.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.8.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.8.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_vis_blocks.8.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.8.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_vis_blocks.9.conv0_0.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.9.conv0_0.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.9.conv0_1.bias": [
+      8
+    ],
+    "backbone.prompt_vis_blocks.9.conv0_1.weight": [
+      8,
+      768,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.9.conv1x1.bias": [
+      768
+    ],
+    "backbone.prompt_vis_blocks.9.conv1x1.weight": [
+      768,
+      8,
+      1,
+      1
+    ],
+    "backbone.prompt_vis_blocks.9.fovea.smooth": [
+      1
+    ],
+    "backbone.prompt_vis_norms.0.bias": [
+      768
+    ],
+    "backbone.prompt_vis_norms.0.weight": [
+      768
+    ],
+    "backbone.prompt_vis_norms.1.bias": [
+      768
+    ],
+    "backbone.prompt_vis_norms.1.weight": [
+      768
+    ],
+    "backbone.prompt_vis_norms.10.bias": [
+      768
+    ],
+    "backbone.prompt_vis_norms.10.weight": [
+      768
+    ],
+    "backbone.prompt_vis_norms.11.bias": [
+      768
+    ],
+    "backbone.prompt_vis_norms.11.weight": [
+      768
+    ],
+    "backbone.prompt_vis_norms.2.bias": [
+      768
+    ],
+    "backbone.prompt_vis_norms.2.weight": [
+      768
+    ],
+    "backbone.prompt_vis_norms.3.bias": [
+      768
+    ],
+    "backbone.prompt_vis_norms.3.weight": [
+      768
+    ],
+    "backbone.prompt_vis_norms.4.bias": [
+      768
+    ],
+    "backbone.prompt_vis_norms.4.weight": [
+      768
+    ],
+    "backbone.prompt_vis_norms.5.bias": [
+      768
+    ],
+    "backbone.prompt_vis_norms.5.weight": [
+      768
+    ],
+    "backbone.prompt_vis_norms.6.bias": [
+      768
+    ],
+    "backbone.prompt_vis_norms.6.weight": [
+      768
+    ],
+    "backbone.prompt_vis_norms.7.bias": [
+      768
+    ],
+    "backbone.prompt_vis_norms.7.weight": [
+      768
+    ],
+    "backbone.prompt_vis_norms.8.bias": [
+      768
+    ],
+    "backbone.prompt_vis_norms.8.weight": [
+      768
+    ],
+    "backbone.prompt_vis_norms.9.bias": [
+      768
+    ],
+    "backbone.prompt_vis_norms.9.weight": [
+      768
+    ]
+  },
+  "shape_incompatible": {},
+  "freeze_policy": "Inherited DaSSP backbone frozen; new HSI prompt/patch and inherited CENTER Head trainable"
+}

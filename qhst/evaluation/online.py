@@ -25,7 +25,8 @@ class OnlineTracker:
         self.z = crop(image, box, data["template_size"], data["template_factor"])[0][None].to(self.device)
         with torch.autocast(self.device.type, dtype=torch.bfloat16,
                             enabled=self.device.type == "cuda" and self.cfg["train"].get("amp", True)):
-            self.cache = self.net.encode_view(self.z, row["domain"], row["rgb_indices"]) if self.net.use_vision else None
+            self.cache = (self.net.encode_view(self.z, row["domain"], row["rgb_indices"])
+                          if self.net.use_vision and (self.net.use_context or self.net.propagate) else None)
         return self.box.copy()
 
     @torch.no_grad()

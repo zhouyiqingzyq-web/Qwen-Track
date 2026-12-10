@@ -22,6 +22,8 @@ def read_manifest(path):
         if not isinstance(name, str) or name in seen or name in (".", "..") or not re.fullmatch(r"[A-Za-z0-9_.-]+", name):
             raise ValueError("Unsafe or duplicate sequence name")
         seen.add(name)
+        if "source_split" in row and row["source_split"] not in ("train", "test"):
+            raise ValueError(f"Invalid source_split in {name}")
         if not isinstance(row["frames"], list):
             raise ValueError(f"{name}: frames must be a list")
         row["frames"] = [str((source.parent / frame).resolve()) for frame in row["frames"]]
@@ -102,7 +104,9 @@ def split_fingerprint(rows):
     canonical = []
     for row in sorted(rows, key=lambda item: item["name"]):
         canonical.append({
-            "name": row["name"], "domain": row["domain"], "bands": row["bands"],
+            "name": row["name"], "source_sequence": row.get("source_sequence"),
+            "source_split": row.get("source_split"),
+            "domain": row["domain"], "bands": row["bands"],
             "layout": row["layout"], "divisor": row["divisor"],
             "normalization": row.get("normalization", "divisor"),
             "rgb_indices": row["rgb_indices"], "frames": row["frames"],

@@ -1,0 +1,42 @@
+{
+  "domain": "VIS",
+  "batch": 2,
+  "max_abs_differences": {
+    "score": [
+      0.00390625,
+      0.005859375
+    ],
+    "size": [
+      0.00390625,
+      0.00390625
+    ],
+    "offset": [
+      0.015625,
+      0.03125
+    ],
+    "pred_boxes": [
+      0.0009765625,
+      0.0009765625
+    ],
+    "implicit": [
+      0.0810546875,
+      0.0859375
+    ]
+  },
+  "batched_loss": 0.6589019298553467,
+  "separate_mean_loss": 0.6521612405776978,
+  "history_sample_0_max_abs_differences": {
+    "score": 0.0,
+    "size": 0.0,
+    "offset": 0.0,
+    "pred_boxes": 0.0,
+    "implicit": 0.0
+  },
+  "image_sample_0_max_abs_differences": {
+    "score": 0.0,
+    "size": 0.0,
+    "offset": 0.0,
+    "pred_boxes": 0.0,
+    "implicit": 0.0
+  }
+}

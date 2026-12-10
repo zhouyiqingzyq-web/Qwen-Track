@@ -92,6 +92,10 @@ def main(argv=None):
         parser.error("--max-frames must be positive")
     cfg = read_cfg(args.config)
     splits = {name: read_manifest(path) for name, path in paths.items()}
+    for split, rows in splits.items():
+        required = cfg["data"].get("required_train_split" if split == "train" else "required_test_split")
+        if required is not None and any(row.get("source_split") != required for row in rows):
+            raise ValueError(f"{split} manifest must contain only source_split={required}")
     for name, rows in splits.items():
         check_declared_visibility(paths[name], rows)
     names = list(splits)

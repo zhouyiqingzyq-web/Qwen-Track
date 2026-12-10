@@ -30,6 +30,25 @@ def save_checkpoint(path, model, optimizer, scheduler, cfg, epoch, train_hash, v
     temporary.replace(destination)
 
 
+def save_adapter_checkpoint(path, model, cfg, epoch, train_hash, val_hash=None):
+    """Save only updated parameters for inference with the same frozen bases.
+
+    This is not a resumable optimizer checkpoint. Loading first reconstructs
+    DaSSP and Qwen from the exact configured base weights.
+    """
+    trainable_names = {name for name, parameter in model.named_parameters() if parameter.requires_grad}
+    state = {name: value.detach().cpu() for name, value in model.state_dict().items()
+             if name in trainable_names}
+    payload = {"format": "qhst_adapter_v1", "epoch": epoch, "config": cfg,
+               "train_manifest_sha256": train_hash, "val_manifest_sha256": val_hash,
+               "trainable_state": state}
+    destination = Path(path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    temporary = destination.with_suffix(destination.suffix + ".tmp")
+    torch.save(payload, temporary)
+    temporary.replace(destination)
+
+
 def resume_checkpoint(path, model, optimizer, scheduler, cfg, device, train_hash, val_hash, rank=0, world_size=1):
     state = torch.load(path, map_location="cpu", weights_only=True)
     if state["config"] != cfg:

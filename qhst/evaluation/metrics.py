@@ -3,7 +3,8 @@
 import numpy as np
 
 
-PROTOCOL = "qhst_ope_v1: sequence macro; 21 IoU thresholds [0,1], >=; DP <=20 native pixels"
+PROTOCOL = ("qhst_ope_v1: sequence macro; 21 IoU thresholds [0,1], >=; "
+            "51 center-distance thresholds [0,50] native pixels, <=; DP <=20")
 
 
 def metrics(pred, gt, visible):
@@ -24,5 +25,8 @@ def metrics(pred, gt, visible):
     distance = np.linalg.norm(a[:, :2] + a[:, 2:] / 2 - b[:, :2] - b[:, 2:] / 2, axis=1)
     thresholds = np.linspace(0, 1, 21)
     curve = (iou[:, None] >= thresholds[None, :]).mean(0)
+    precision_thresholds = np.arange(51)
+    precision_curve = (distance[:, None] <= precision_thresholds[None, :]).mean(0)
     return {"auc": float(curve.mean()), "dp20": float((distance <= 20).mean()),
-            "success": curve.tolist(), "frames": len(a)}
+            "success": curve.tolist(), "precision": precision_curve.tolist(),
+            "frames": len(a)}

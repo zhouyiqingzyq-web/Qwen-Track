@@ -15,8 +15,10 @@ def read_cfg(path):
                for k in ("template_size", "search_size")):
             raise ValueError("Crop sizes must be divisible by 32")
         if (data["num_search"] < 1 or data["max_interval"] < data["num_search"]
-                or train["batch_size"] != 1 or train["accum"] < 1 or model["tokens"] < 1):
-            raise ValueError("Invalid config; use batch_size=1 for heterogeneous domain sampling")
+                or not isinstance(train["batch_size"], int) or isinstance(train["batch_size"], bool)
+                or train["batch_size"] < 1
+                or train["accum"] < 1 or model["tokens"] < 1):
+            raise ValueError("Invalid sample, batch, accumulation or token count")
         if not isinstance(model["domains"], dict) or not model["domains"]:
             raise ValueError("model.domains must be a nonempty mapping")
         if any(not isinstance(n, int) or n < 3 for n in model["domains"].values()):
@@ -31,6 +33,17 @@ def read_cfg(path):
                 raise ValueError("scheduler must be a mapping")
             if scheduler.get("type") != "step" or scheduler.get("step_size", 0) < 1 or not 0 < scheduler.get("gamma", 0) <= 1:
                 raise ValueError("scheduler requires type=step, step_size>=1 and 0<gamma<=1")
+        if train.get("validation_policy", "internal") not in ("internal", "none"):
+            raise ValueError("validation_policy must be internal or none")
+        save_epochs = train.get("save_epochs", [])
+        if (not isinstance(save_epochs, list) or any(not isinstance(n, int) or isinstance(n, bool)
+                or n < 1 or n > train["epochs"] for n in save_epochs)):
+            raise ValueError("save_epochs must list epoch numbers within the training run")
+        if (not isinstance(train.get("save_every", 5), int) or isinstance(train.get("save_every", 5), bool)
+                or train.get("save_every", 5) < 1):
+            raise ValueError("save_every must be a positive integer")
+        if not isinstance(train.get("save_adapter", False), bool):
+            raise ValueError("save_adapter must be a boolean")
     except (KeyError, TypeError) as exc:
         raise ValueError(f"Missing or invalid configuration field: {exc}") from exc
     return cfg

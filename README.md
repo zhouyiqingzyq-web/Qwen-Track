@@ -2,7 +2,7 @@
 
 已实施的程序分层、五个参考项目的目录/文件连接图见 [docs/framework_v02_zh.md](docs/framework_v02_zh.md)；初版 Qwen-Track 对照和本轮集成见 [docs/integration_progress_zh.md](docs/integration_progress_zh.md)；模型审查与后续设计见 [docs/architecture_review_zh.md](docs/architecture_review_zh.md)。当前源码对应的方法、模块、张量、梯度及训练测试图见 [docs/figures/28_current_code_flow.md](docs/figures/28_current_code_flow.md)。数据预检、模型诊断、profile、结果分析及配置工具的命令见 [docs/tools_zh.md](docs/tools_zh.md)。
 
-本轮 P0 源码核对、已修改内容与验证边界见 [源码映射](docs/source_mapping.md)、[张量接口契约](docs/implementation_contracts.md)、[变更记录](docs/v0.2_changes.md)、[验证记录](docs/verification_v0.2.md)和[实验计划](docs/experiment_plan.md)。CENTER 训练监督现使用 DaSSP 原生预测峰值框与尺度相关 Gaussian heatmap；HOT2023 三域各一帧的 HSI/伪彩解码已与 DaSSP 公式逐元素一致。其他数据版本、完整模型数值等价性及官方评价仍待验证。
+本轮 P0 源码核对、已修改内容与验证边界见 [源码映射](docs/source_mapping.md)、[张量接口契约](docs/implementation_contracts.md)、[变更记录](docs/v0.2_changes.md)、[验证记录](docs/verification_v0.2.md)、[HOT2023 训练前验收](docs/HOT2023_pretrain_verification.md)和[实验计划](docs/experiment_plan.md)。CENTER 训练监督现使用 DaSSP 原生预测峰值框与尺度相关 Gaussian heatmap；HOT2023 三域局部 HSI/伪彩解码已与 DaSSP 公式逐元素一致，61,977 帧全量解码通过。宿主机 CUDA 三域梯度及固定片段过拟合已通过；因训练/官方测试之间有 71 帧相同输入，正式训练准入尚未通过。
 
 ## 项目入口与目录
 
@@ -26,7 +26,7 @@ python tracking/test.py --config experiments/qwenhstrack/smoke.yaml --manifest d
 
 ## 1. 状态与边界
 
-本工程是依据 DaSSP-Net + Qwen3-VL + ODTrack 最新讨论独立编写的研究原型。正式模式使用已复制到 `lib/` 的 DaSSP/ViPT 骨干与 CENTER Head、Transformers 4.57.3 原生 Qwen3-VL 模块和本地权重；ODTrack 式帧间隐式传播由本工程独立实现。当前 `weights/dassp_local_derivative.pth` 是**本地衍生 checkpoint，不是 DaSSP-Net 作者权重**；来源和 SHA256 见 [本地资源说明](docs/local_assets_zh.md)。已验证 CPU smoke、真实 HOT2023 三域的首两帧正式模型在线前向，以及 VIS 真实样本的两搜索帧反传；完整真实序列精度、GPU/AMP 与作者基线仍待验证。
+本工程使用已复制到 `lib/` 的 DaSSP/ViPT 骨干与 CENTER Head、Transformers 4.57.3 原生 Qwen3-VL 模块和本地权重；ODTrack 式帧间隐式传播由本工程实现。正式 HOT2023 配置使用从用户指定 `ViPT_all.tar` 逐键审计生成的 `weights/dassp_vipt_clean_init.pth`；[初始化记录](docs/dassp_vipt_initialization.md)列明继承和新建参数。旧 `dassp_local_derivative.pth` 仅用于历史联调。三域 clean-init CUDA/BF16 梯度及 Batch 1/2/4/8 实测已通过；完整 Epoch 和最终测试状态见 [HOT2023 验收记录](docs/HOT2023_pretrain_verification.md)。
 
 ## 2. 核心机制
 
@@ -68,33 +68,52 @@ OMP_NUM_THREADS=1 python run.py train --config configs/smoke.yaml --manifest dem
 OMP_NUM_THREADS=1 python run.py test --config configs/smoke.yaml --manifest demo/test.json --checkpoint demo/run/best.pt --out demo/results --device cpu
 ```
 
-smoke 使用明确标记的随机轻量网络，不依赖 Qwen、DaSSP 权重。三域各10帧合成数据。输出仅用于验证程序，不能作为论文对照。训练默认 batch size=1，梯度累积支持最后不完整批次；避免不同波段域在同一个 batch 堆叠。
+smoke 使用明确标记的随机轻量网络，不依赖 Qwen、DaSSP 权重。三域各10帧合成数据。输出仅用于验证程序，不能作为论文对照。同域 Batch Sampler 按域、RGB 索引、波段数和布局分组，不跨波段域堆叠；最后不完整批次按真实样本数归一化。
 
-## 4. 正式模式（待服务器联调）
+## 4. HOT2023 正式模式（SSTtrack_newenv）
 
-```bash
-# 推荐独立的 Python >=3.10 环境；根据 GPU/驱动选择对应 PyTorch wheel
-# 例如支持 cu128 的机器：
-pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
-pip install -r requirements-official.txt
-```
+本机统一使用 `/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/bin/python`、Transformers 4.57.3 和 GPU 2。`CUDA_VISIBLE_DEVICES=2` 后，程序内部的 `--device` 应为 `cuda` 或 `cuda:0`。不要使用官方 `validation` 参与梯度更新、学习率调整或权重选择；它是官方测试集。训练使用完整原始 `manifests/hot2023_train.json`（109 序列、33,547 帧）。已知 `VIS/car5` 与测试 `VIS/pedestrain` 有 71 帧相同场景输入、不同跟踪目标；根据本轮实验决定保留官方划分并披露审计，不改写原始清单。
 
-1. 本地工作区已包含 `lib/models/vipt`、`lib/models/layers`、`lib/config/vipt`、Qwen3-VL-2B 权重和一个可严格加载的本地衍生 DaSSP checkpoint，`configs/hot.yaml` 已指向这些文件。复制到其他机器时，`weights/` 不随 wheel 或 Git 交付，需单独准备并设置路径。若做作者基线对照，仍须取得与源码/域匹配的作者发布 checkpoint，不能以本地衍生权重冒充。
-2. 准备训练/验证/测试 manifest（见下一节），确保数据划分与论文协议一致。HOT2020/2022/2023/2024/IMEC25 的目录、坐标基准、波段顺序可能不同，不自动猜测。
-3. 执行 `tools.check_model` 检查梯度与显存；本机已在 CPU 完成 VIS 两帧前后向，并完成 NIR/RedNIR DaSSP 前向。GPU、AMP 及三域完整训练仍需联调。若 DaSSP 算子不支持 AMP，先用 FP32 小样本验证。
-4. 先复现官方 DaSSP 训练和测试，再使用本工程的 A0（同一骨干/Head，新的统一训练器），它不是官方完整训练协议的逐项复制。官方 CE 这里设置 keep_rate=1，避免稀疏恢复影响融合；这是有意选择，需在正式对照记录。若要恢复官方 CE，需增加 template mask/调度并验证训练与测试一致。
+原始 `ViPT_all.tar` 的同名同形 242 项迁移到 DaSSP，254 项 HSI 分支按种子 17 新建并训练，旧域分支的 330 项不映射。初始化的逐键记录见 [DaSSP 审计](docs/dassp_vipt_initialization.md)。正式训练配置 `configs/hot2023_full.yaml` 指向该完整初始化 checkpoint，绝不读取旧本地衍生权重。Qwen 的 Vision、Merger、DeepStack、6 层 Decoder 在 CPU 加载并按冻结精度迁移。当前推荐 Batch 8 / Accum 1 的依据及后续长程状态见 [验收记录](docs/HOT2023_pretrain_verification.md)和 [GPU 实测](docs/hot2023_batch_profile.json)。
 
 ```bash
-python -m tools.check_data --config configs/hot.yaml --train manifests/train.json --test manifests/val.json
-python -m tools.check_model --config configs/hot.yaml --device cuda --domain VIS
-python -m tools.check_qwen_processor --weights weights/Qwen3-VL-2B-Instruct
-python run.py train --config configs/hot.yaml --manifest manifests/train.json --val-manifest manifests/val.json --out output/full --device cuda
-python run.py test --config configs/hot.yaml --manifest manifests/val.json --checkpoint output/full/best.pt --out output/val --device cuda
-# 同一配置恢复到下一 epoch（配置需完全匹配，保存了 CPU/CUDA torch RNG）：
-python run.py train --config configs/hot.yaml --manifest manifests/train.json --out output/full --checkpoint output/full/latest.pt --device cuda
+cd /data/zhouyiqing/tmp/QwenHSTrack_v0.1/QwenHSTrack
+export CUDA_VISIBLE_DEVICES=2
+export PYTHONPATH=.
+PY=/data/zhouyiqing/anaconda3/envs/SSTtrack_newenv/bin/python
+
+# 可重建、审计并严格回载 DaSSP 初始化
+$PY tools/init_dassp_vipt.py \
+  --source /data/zhouyiqing/tmp/HyperDasspSMP/DaSSP-Net/pretrained_model/ViPT_all.tar \
+  --out weights/dassp_vipt_clean_init.pth --report docs/dassp_vipt_init_audit.json
+$PY -m tools.check_data --config configs/hot2023_full.yaml \
+  --train manifests/hot2023_train.json --test manifests/hot2023_test.json
+for domain in VIS RedNIR NIR; do
+  $PY -m tools.check_model --config configs/hot2023_full.yaml --device cuda \
+    --domain "$domain" --manifest manifests/hot2023_train.json
+done
+
+# 同一 30 轮配置先只执行第 1 轮，保存 latest.pt 后审查
+$PY run.py train --config configs/hot2023_full.yaml \
+  --manifest manifests/hot2023_train.json \
+  --out output/HOT2023_QwenHSTrack_clean_init --device cuda --stop-after-epoch 1
+# 第 1 轮验收通过后，严格恢复同一配置、优化器、调度器和随机状态继续至 30 轮
+$PY run.py train --config configs/hot2023_full.yaml \
+  --manifest manifests/hot2023_train.json \
+  --out output/HOT2023_QwenHSTrack_clean_init \
+  --checkpoint output/HOT2023_QwenHSTrack_clean_init/latest.pt --device cuda
+# 最终 Epoch 权重一次性在官方测试集上逐帧在线跟踪
+$PY run.py test --config configs/hot2023_full.yaml \
+  --manifest manifests/hot2023_test.json \
+  --checkpoint output/HOT2023_QwenHSTrack_clean_init/final.pt \
+  --out output/HOT2023_QwenHSTrack_clean_init_test --device cuda
+$PY -m tools.verify_hot2023_predictions \
+  --manifest manifests/hot2023_test.json \
+  --results output/HOT2023_QwenHSTrack_clean_init_test \
+  --report output/HOT2023_QwenHSTrack_clean_init_test/file_audit.json
 ```
 
-`latest.pt` 包含完整权重、优化器、配置、epoch、manifest 指纹与各进程 PyTorch/Python/NumPy RNG；提供验证集时另保存验证 AUC 最优的 `best.pt`，并写入 `history.jsonl` 与 `validation/epoch_*.json`。可选 `train.scheduler: {type: step, step_size: 10, gamma: 0.5}`；不配置时保留原学习率行为。`torchrun --nproc-per-node=2 run.py train ...` 可启用 DDP，仍限定每进程 batch size=1，已通过 CPU 双进程 smoke，正式 GPU 需验收。checkpoint 为 epoch 粒度恢复，恢复时需保持配置和 manifest 不变。路径统一从运行工作目录解释。测试输出每序列 xywh 文本和 metrics.json；内部 `qhst_ope_v1` 采用 sequence macro、IoU 21 点 `>=`、DP<=20、默认含初始化帧。它尚未与各官方评测工具逐项校准，正式报告以官方工具为准。FPS 包含裁剪、模型和解码（CUDA 测量前后同步），不包含磁盘读图/初始化。
+`latest.pt` 包含模型、优化器、StepLR、配置、manifest 指纹与 Python/NumPy/PyTorch RNG；每 5 轮及最终轮另存权重。`--stop-after-epoch` 只控制本次进程停止点，不修改 checkpoint 中的 30 轮配置。官方测试集不会生成 `best.pt`。`history.jsonl` 记录真实样本数、损失、耗时和 PyTorch CUDA allocated/reserved 峰值。测试输出逐序列 xywh 文件和 `qhst_ope_v1` 内部 OPE 汇总；此协议尚未与 HOT2023 官方评价程序完全核对，不能直接作为论文中的官方 AUC/DP@20。A0 DaSSP Dense 与原始 CE 基线须使用相同 ViPT 来源初始化，原始 CE 的独立对照安排见 [说明](experiments/dassp_original_ce/README.md)。
 
 ## 5. HOT 数据接口（明确，不猜测）
 

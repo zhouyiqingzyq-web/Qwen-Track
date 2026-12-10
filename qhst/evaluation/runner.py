@@ -48,7 +48,10 @@ def evaluate_model(net, cfg, rows, device, out=None):
         net.train(was_training)
 
     def average(items):
-        return {key: float(np.mean([item[key] for item in items])) for key in ("auc", "dp20", "fps")}
+        result = {key: float(np.mean([item[key] for item in items])) for key in ("auc", "dp20", "fps")}
+        for key in ("success", "precision"):
+            result[key] = np.mean([item[key] for item in items], axis=0).tolist()
+        return result
 
     summary = {
         "overall": average(results),
@@ -68,6 +71,9 @@ def evaluate(cfg, manifest, checkpoint, out, device):
 
     rows = read_manifest(manifest)
     check_rows(rows, cfg)
+    required_split = cfg["data"].get("required_test_split")
+    if required_split is not None and any(row.get("source_split") != required_split for row in rows):
+        raise ValueError(f"Test manifest must contain only source_split={required_split}")
     net = build(cfg, device)
     saved = torch.load(checkpoint, map_location="cpu", weights_only=True)
     if saved["config"]["model"] != cfg["model"] or saved["config"]["data"] != cfg["data"]:

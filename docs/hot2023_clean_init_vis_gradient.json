@@ -1,0 +1,286 @@
+{
+  "mode": "official",
+  "domain": "VIS",
+  "device": "cuda",
+  "input_source": "manifests/hot2023_train.json",
+  "search_frames": 2,
+  "frame_losses": [
+    0.3560086488723755,
+    0.2913122773170471
+  ],
+  "groups": {
+    "fusion_gain": {
+      "parameters": 3,
+      "trainable": 3,
+      "with_gradient": 3,
+      "nonzero_gradient": 3
+    },
+    "condition_gain": {
+      "parameters": 1,
+      "trainable": 1,
+      "with_gradient": 1,
+      "nonzero_gradient": 1
+    },
+    "query": {
+      "parameters": 8192,
+      "trainable": 8192,
+      "with_gradient": 8192,
+      "nonzero_gradient": 8183
+    },
+    "initial": {
+      "parameters": 3072,
+      "trainable": 3072,
+      "with_gradient": 3072,
+      "nonzero_gradient": 3072
+    },
+    "context_gain": {
+      "parameters": 1,
+      "trainable": 1,
+      "with_gradient": 1,
+      "nonzero_gradient": 1
+    },
+    "mod_gain": {
+      "parameters": 1,
+      "trainable": 1,
+      "with_gradient": 1,
+      "nonzero_gradient": 1
+    },
+    "native": {
+      "parameters": 94731141,
+      "trainable": 8686725,
+      "with_gradient": 7631493,
+      "nonzero_gradient": 6921001
+    },
+    "foundation": {
+      "parameters": 708973056,
+      "trainable": 0,
+      "with_gradient": 0,
+      "nonzero_gradient": 0
+    },
+    "views": {
+      "parameters": 3116,
+      "trainable": 3116,
+      "with_gradient": 643,
+      "nonzero_gradient": 642
+    },
+    "fusion": {
+      "parameters": 2367744,
+      "trainable": 2367744,
+      "with_gradient": 2367744,
+      "nonzero_gradient": 2366458
+    },
+    "condition": {
+      "parameters": 1576448,
+      "trainable": 1576448,
+      "with_gradient": 1576448,
+      "nonzero_gradient": 1575278
+    },
+    "history": {
+      "parameters": 1574912,
+      "trainable": 1574912,
+      "with_gradient": 1574912,
+      "nonzero_gradient": 1574154
+    },
+    "context_out": {
+      "parameters": 1577728,
+      "trainable": 1577728,
+      "with_gradient": 1577728,
+      "nonzero_gradient": 1576966
+    },
+    "implicit_out": {
+      "parameters": 1577728,
+      "trainable": 1577728,
+      "with_gradient": 1577728,
+      "nonzero_gradient": 1577045
+    },
+    "key": {
+      "parameters": 98432,
+      "trainable": 98432,
+      "with_gradient": 98432,
+      "nonzero_gradient": 98388
+    },
+    "rel_query": {
+      "parameters": 98432,
+      "trainable": 98432,
+      "with_gradient": 98432,
+      "nonzero_gradient": 98383
+    },
+    "rel_value": {
+      "parameters": 590592,
+      "trainable": 590592,
+      "with_gradient": 590592,
+      "nonzero_gradient": 590314
+    }
+  },
+  "components": {
+    "fusion_gain": {
+      "parameters": 3,
+      "trainable": 3,
+      "with_gradient": 3,
+      "nonzero_gradient": 3
+    },
+    "condition_gain": {
+      "parameters": 1,
+      "trainable": 1,
+      "with_gradient": 1,
+      "nonzero_gradient": 1
+    },
+    "query": {
+      "parameters": 8192,
+      "trainable": 8192,
+      "with_gradient": 8192,
+      "nonzero_gradient": 8183
+    },
+    "initial": {
+      "parameters": 3072,
+      "trainable": 3072,
+      "with_gradient": 3072,
+      "nonzero_gradient": 3072
+    },
+    "context_gain": {
+      "parameters": 1,
+      "trainable": 1,
+      "with_gradient": 1,
+      "nonzero_gradient": 1
+    },
+    "mod_gain": {
+      "parameters": 1,
+      "trainable": 1,
+      "with_gradient": 1,
+      "nonzero_gradient": 1
+    },
+    "native.frozen_backbone": {
+      "parameters": 86044416,
+      "trainable": 0,
+      "with_gradient": 0,
+      "nonzero_gradient": 0
+    },
+    "native.patch_prompt": {
+      "parameters": 590592,
+      "trainable": 590592,
+      "with_gradient": 590592,
+      "nonzero_gradient": 590111
+    },
+    "native.spectral_prompt": {
+      "parameters": 903168,
+      "trainable": 903168,
+      "with_gradient": 327168,
+      "nonzero_gradient": 327005
+    },
+    "native.domain_adapter.active": {
+      "parameters": 239616,
+      "trainable": 239616,
+      "with_gradient": 239616,
+      "nonzero_gradient": 239486
+    },
+    "native.domain_adapter.inactive": {
+      "parameters": 479232,
+      "trainable": 479232,
+      "with_gradient": 0,
+      "nonzero_gradient": 0
+    },
+    "native.center_head": {
+      "parameters": 6474117,
+      "trainable": 6474117,
+      "with_gradient": 6474117,
+      "nonzero_gradient": 5764399
+    },
+    "foundation": {
+      "parameters": 708973056,
+      "trainable": 0,
+      "with_gradient": 0,
+      "nonzero_gradient": 0
+    },
+    "views": {
+      "parameters": 3116,
+      "trainable": 3116,
+      "with_gradient": 643,
+      "nonzero_gradient": 642
+    },
+    "fusion": {
+      "parameters": 2367744,
+      "trainable": 2367744,
+      "with_gradient": 2367744,
+      "nonzero_gradient": 2366458
+    },
+    "condition": {
+      "parameters": 1576448,
+      "trainable": 1576448,
+      "with_gradient": 1576448,
+      "nonzero_gradient": 1575278
+    },
+    "history": {
+      "parameters": 1574912,
+      "trainable": 1574912,
+      "with_gradient": 1574912,
+      "nonzero_gradient": 1574154
+    },
+    "context_out": {
+      "parameters": 1577728,
+      "trainable": 1577728,
+      "with_gradient": 1577728,
+      "nonzero_gradient": 1576966
+    },
+    "implicit_out": {
+      "parameters": 1577728,
+      "trainable": 1577728,
+      "with_gradient": 1577728,
+      "nonzero_gradient": 1577045
+    },
+    "key": {
+      "parameters": 98432,
+      "trainable": 98432,
+      "with_gradient": 98432,
+      "nonzero_gradient": 98388
+    },
+    "rel_query": {
+      "parameters": 98432,
+      "trainable": 98432,
+      "with_gradient": 98432,
+      "nonzero_gradient": 98383
+    },
+    "rel_value": {
+      "parameters": 590592,
+      "trainable": 590592,
+      "with_gradient": 590592,
+      "nonzero_gradient": 590314
+    }
+  },
+  "missing_effective_components": [],
+  "unchanged_required_components": [],
+  "inactive_domain_has_gradient": false,
+  "frozen_excluded_from_optimizer": true,
+  "total_parameters": 813180599,
+  "trainable_parameters": 18163127,
+  "missing_effective_groups": [],
+  "invalid_gradient_parameters": [],
+  "optimizer_changed_groups": [
+    "condition",
+    "condition_gain",
+    "context_gain",
+    "context_out",
+    "fusion",
+    "fusion_gain",
+    "history",
+    "implicit_out",
+    "initial",
+    "key",
+    "mod_gain",
+    "native",
+    "query",
+    "rel_query",
+    "rel_value",
+    "views"
+  ],
+  "unchanged_active_groups": [],
+  "frozen_samples": {
+    "native": "native.net.backbone.cls_token",
+    "foundation": "foundation.vision.patch_embed.proj.weight"
+  },
+  "frozen_samples_unchanged": {
+    "native": true,
+    "foundation": true
+  },
+  "all_frozen_versions_unchanged": true,
+  "peak_allocated_bytes": 2748150784
+}

@@ -1,5 +1,6 @@
 """Qwen native modules (Transformers 4.57.3), no text generation or KV cache."""
 import json
+import math
 from pathlib import Path
 import torch
 from torch import nn
@@ -54,6 +55,29 @@ def load_prefix(module,root,prefix):
     print(f'Loaded {len(loaded)} tensors for {prefix}',flush=True)
 
 
+def read_preprocessor_config(root, vision_config):
+    path = Path(root) / 'preprocessor_config.json'
+    if not path.is_file():
+        raise FileNotFoundError(f'Official Qwen preprocessor_config.json is required: {path}')
+    params = json.loads(path.read_text())
+    expected = {'patch_size': vision_config.patch_size,
+                'temporal_patch_size': vision_config.temporal_patch_size,
+                'merge_size': vision_config.spatial_merge_size}
+    for key, value in expected.items():
+        if params.get(key) != value:
+            raise ValueError(f'Qwen preprocessor {key} must match vision config ({value})')
+    if params.get('processor_class') != 'Qwen3VLProcessor' or params.get('image_processor_type') != 'Qwen2VLImageProcessorFast':
+        raise ValueError('Unexpected Qwen3-VL processor implementation')
+    for key in ('image_mean', 'image_std'):
+        values = params.get(key)
+        if (not isinstance(values, list) or len(values) != 3
+                or any(isinstance(value, bool) or not isinstance(value, (int, float))
+                       or not math.isfinite(value) for value in values)
+                or (key == 'image_std' and any(value <= 0 for value in values))):
+            raise ValueError(f'Official Qwen preprocessor {key} must contain three finite values')
+    return params
+
+
 class QwenFoundation(nn.Module):
     def __init__(self,cfg,context_enabled=True):
         super().__init__()
@@ -63,6 +87,7 @@ class QwenFoundation(nn.Module):
         from transformers.models.qwen3_vl.modeling_qwen3_vl import Qwen3VLVisionModel,Qwen3VLTextModel
         root=Path(cfg['weights']); conf=Qwen3VLConfig.from_dict(json.loads((root/'config.json').read_text()))
         v=conf.vision_config; t=conf.text_config; depth=int(cfg.get('decoder_layers',4))
+        params=read_preprocessor_config(root,v)
         full_decoder_depth=t.num_hidden_layers
         if v.patch_size!=16 or v.spatial_merge_size!=2 or v.temporal_patch_size!=2 or v.in_channels!=3: raise ValueError('Unsupported Qwen vision geometry')
         if context_enabled and not 4<=depth<=t.num_hidden_layers: raise ValueError('Use >=4 layers to read all 3 DeepStack injections')
@@ -88,10 +113,8 @@ class QwenFoundation(nn.Module):
         self.vision.requires_grad_(False)
         if self.decoder is not None: self.decoder.requires_grad_(self.train_decoder)
         self.eval()
-        pp=root/'preprocessor_config.json'
-        params=json.loads(pp.read_text()) if pp.exists() else {}
-        self.register_buffer('mean',torch.tensor(params.get('image_mean',[.5]*3)).view(1,3,1,1),persistent=False)
-        self.register_buffer('std',torch.tensor(params.get('image_std',[.5]*3)).view(1,3,1,1),persistent=False)
+        self.register_buffer('mean',torch.tensor(params['image_mean']).view(1,3,1,1),persistent=False)
+        self.register_buffer('std',torch.tensor(params['image_std']).view(1,3,1,1),persistent=False)
     def train(self,mode=True):
         super().train(False)
         if self.decoder is not None: self.decoder.train(mode and self.train_decoder)

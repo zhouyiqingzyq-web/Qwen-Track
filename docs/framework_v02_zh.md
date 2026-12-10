@@ -138,13 +138,13 @@ python tools/check_data.py --config configs/smoke.yaml --train demo/train.json -
 python run.py train --config configs/smoke.yaml --manifest demo/train.json --val-manifest demo/test.json --out demo/run --device cpu
 python run.py test --config configs/smoke.yaml --manifest demo/test.json --checkpoint demo/run/best.pt --out demo/results --device cpu
 
-# 双进程训练；正式数据应使用独立验证集，测试集只用于最终报告
-torchrun --standalone --nproc-per-node=2 run.py train --config configs/hot.yaml --manifest manifests/train.json --val-manifest manifests/val.json --out output/full --device cuda
+# 双进程训练；HOT2023 validation 是官方测试集，不传给训练器
+torchrun --standalone --nproc-per-node=2 run.py train --config configs/hot.yaml --manifest manifests/hot2023_train.json --out output/full --device cuda
 ```
 
-训练产物：`latest.pt`、提供验证集时的 `best.pt`、`history.jsonl`、`validation/epoch_*.json`。测试产物：逐序列 `xywh` 文本和 `metrics.json`。checkpoint 记录配置、epoch、优化器/调度状态、manifest 指纹及每个训练 rank 的 PyTorch/Python/NumPy RNG；目前按 epoch 恢复，并要求相同进程数、配置与 manifest。DDP 使用标准 `DistributedSampler`，当样本数不能整除进程数时会补齐末尾样本；报告训练预算时要记录 world size。
+训练产物：`latest.pt`、每 5 轮的 `epoch_XXXX.pt`、`final.pt`、`history.jsonl`；有独立内部验证集的其他实验才可能生成 `best.pt`。HOT2023 `validation` 是官方测试集，不参与训练期验证或选模。测试产物：逐序列 `xywh` 文本和 `metrics.json`。checkpoint 记录配置、epoch、优化器/调度状态、manifest 指纹及每个训练 rank 的 PyTorch/Python/NumPy RNG；目前按 epoch 恢复，并要求相同进程数、配置与 manifest。DDP 使用标准 `DistributedSampler`，当样本数不能整除进程数时会补齐末尾样本；报告训练预算时要记录 world size。
 
-本机验收：`OMP_NUM_THREADS=1 PYTHONPATH=/tmp/qhst-test-deps python -m pytest -q tests` 为 **14 passed**；新 `tracking` 入口的单进程 CPU smoke 训练、验证与测试通过，且与旧评测接口的 AUC/DP 一致；原入口的 epoch 恢复与此前双进程 CPU `torchrun` 训练、验证、checkpoint 恢复及独立测试通过。在 `SSTtrack_newenv` 中又完成了本地 DaSSP/Qwen 权重严格加载、完整模型 VIS 前向和两帧梯度，以及 NIR/RedNIR DaSSP 前向。GPU DDP、作者 DaSSP 权重、真实 HOT 数据与官方评测仍待验证。
+历史框架验收包含 CPU smoke 与双进程 CPU DDP；最新 HOT2023 三域真实 CPU 梯度及 37 项单元测试见 [训练前验收](HOT2023_pretrain_verification.md)。GPU DDP、作者 DaSSP 权重和官方评测仍待验证。
 
 ## 五、剩余的非模型架构工作
 

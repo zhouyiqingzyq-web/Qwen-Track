@@ -11,6 +11,33 @@ from qhst.model import TrackerNet, down
 from qhst.training.actor import backward_snippet
 
 
+def test_vision_only_skips_unused_template_qwen_path():
+    cfg = read_cfg("configs/smoke.yaml")
+    cfg["model"].update(vision=True, context=False, propagate=False)
+    model = TrackerNet(cfg).eval()
+    calls = []
+    original = model.encode_view
+    def record(x, domain, indices):
+        calls.append(x.shape[-1])
+        return original(x, domain, indices)
+    model.encode_view = record
+    with torch.no_grad():
+        model(torch.rand(1, 16, 64, 64), torch.rand(1, 16, 96, 96), "VIS", [0, 7, 15])
+    assert calls == [96]
+
+    cfg["model"].update(context=True, propagate=True)
+    full = TrackerNet(cfg).eval()
+    calls.clear()
+    original = full.encode_view
+    def record_full(x, domain, indices):
+        calls.append(x.shape[-1])
+        return original(x, domain, indices)
+    full.encode_view = record_full
+    with torch.no_grad():
+        full(torch.rand(1, 16, 64, 64), torch.rand(1, 16, 96, 96), "VIS", [0, 7, 15])
+    assert calls == [64, 96]
+
+
 def test_condition_source_configuration_is_restricted(tmp_path):
     cfg = read_cfg("configs/smoke.yaml")
     cfg["model"]["spectral_condition_source"] = "unknown"

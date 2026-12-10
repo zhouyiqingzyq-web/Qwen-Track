@@ -14,7 +14,7 @@ model:
   dassp:
     repo: bundled
     yaml: lib/config/vipt/deep_all.yaml
-    checkpoint: weights/dassp_local_derivative.pth
+    checkpoint: weights/dassp_vipt_clean_init.pth
     train_prefixes:
     - prompt_hsi_blocks_new
     - prompt_hsi_norms_new

@@ -1,0 +1,338 @@
+[
+  {
+    "batch_size": 1,
+    "accum": 8,
+    "effective_batch": 8,
+    "domain": "VIS",
+    "updates": 2,
+    "samples": 16,
+    "seconds": 13.1718820729875,
+    "samples_per_second": 1.2147087190229495,
+    "search_frames_per_second": 2.429417438045899,
+    "data_loader_seconds": 0.27195896476041526,
+    "iteration_seconds": 0.8232426295617188,
+    "mean_loss": 0.906422543223016,
+    "gradient_norms": [
+      3.6253662109375,
+      1.8115965127944946
+    ],
+    "peak_allocated_bytes": 2889965568,
+    "peak_reserved_bytes": 2919235584,
+    "gpu_start": {
+      "used_mib": 2185,
+      "utilization_percent_snapshot": 36
+    },
+    "gpu_end": {
+      "used_mib": 3289,
+      "utilization_percent_snapshot": 14
+    }
+  },
+  {
+    "batch_size": 1,
+    "accum": 8,
+    "effective_batch": 8,
+    "domain": "RedNIR",
+    "updates": 2,
+    "samples": 16,
+    "seconds": 11.436337433988228,
+    "samples_per_second": 1.399049310354274,
+    "search_frames_per_second": 2.798098620708548,
+    "data_loader_seconds": 0.1389987879083492,
+    "iteration_seconds": 0.7147710896242643,
+    "mean_loss": 0.7274004850769415,
+    "gradient_norms": [
+      2.3136963844299316,
+      1.5337270498275757
+    ],
+    "peak_allocated_bytes": 2887930880,
+    "peak_reserved_bytes": 2919235584,
+    "gpu_start": {
+      "used_mib": 3289,
+      "utilization_percent_snapshot": 14
+    },
+    "gpu_end": {
+      "used_mib": 3289,
+      "utilization_percent_snapshot": 15
+    }
+  },
+  {
+    "batch_size": 1,
+    "accum": 8,
+    "effective_batch": 8,
+    "domain": "NIR",
+    "updates": 2,
+    "samples": 16,
+    "seconds": 12.985705255006906,
+    "samples_per_second": 1.2321240691822164,
+    "search_frames_per_second": 2.464248138364433,
+    "data_loader_seconds": 0.14127576490864158,
+    "iteration_seconds": 0.8116065784379316,
+    "mean_loss": 1.0345188120845705,
+    "gradient_norms": [
+      2.2435240745544434,
+      1.8013077974319458
+    ],
+    "peak_allocated_bytes": 2957598720,
+    "peak_reserved_bytes": 3005218816,
+    "gpu_start": {
+      "used_mib": 3289,
+      "utilization_percent_snapshot": 15
+    },
+    "gpu_end": {
+      "used_mib": 3371,
+      "utilization_percent_snapshot": 18
+    }
+  },
+  {
+    "batch_size": 2,
+    "accum": 4,
+    "effective_batch": 8,
+    "domain": "VIS",
+    "updates": 2,
+    "samples": 16,
+    "seconds": 6.896847073046956,
+    "samples_per_second": 2.319900648881774,
+    "search_frames_per_second": 4.639801297763548,
+    "data_loader_seconds": 0.4298858609981835,
+    "iteration_seconds": 0.8621058841308695,
+    "mean_loss": 0.9098839778453112,
+    "gradient_norms": [
+      1.6235638856887817,
+      1.6464552879333496
+    ],
+    "peak_allocated_bytes": 3510236160,
+    "peak_reserved_bytes": 3602907136,
+    "gpu_start": {
+      "used_mib": 2297,
+      "utilization_percent_snapshot": 0
+    },
+    "gpu_end": {
+      "used_mib": 3943,
+      "utilization_percent_snapshot": 25
+    }
+  },
+  {
+    "batch_size": 2,
+    "accum": 4,
+    "effective_batch": 8,
+    "domain": "RedNIR",
+    "updates": 2,
+    "samples": 16,
+    "seconds": 6.374743769003544,
+    "samples_per_second": 2.509904802417025,
+    "search_frames_per_second": 5.01980960483405,
+    "data_loader_seconds": 0.35824532801052555,
+    "iteration_seconds": 0.796842971125443,
+    "mean_loss": 0.7263073660433292,
+    "gradient_norms": [
+      1.6997020244598389,
+      3.9524405002593994
+    ],
+    "peak_allocated_bytes": 3503325696,
+    "peak_reserved_bytes": 3602907136,
+    "gpu_start": {
+      "used_mib": 3943,
+      "utilization_percent_snapshot": 0
+    },
+    "gpu_end": {
+      "used_mib": 3943,
+      "utilization_percent_snapshot": 19
+    }
+  },
+  {
+    "batch_size": 2,
+    "accum": 4,
+    "effective_batch": 8,
+    "domain": "NIR",
+    "updates": 2,
+    "samples": 16,
+    "seconds": 6.973646483034827,
+    "samples_per_second": 2.294352035039929,
+    "search_frames_per_second": 4.588704070079858,
+    "data_loader_seconds": 0.47929236909840256,
+    "iteration_seconds": 0.8717058103793534,
+    "mean_loss": 1.0328661920502782,
+    "gradient_norms": [
+      1.6784589290618896,
+      1.761208415031433
+    ],
+    "peak_allocated_bytes": 3637903360,
+    "peak_reserved_bytes": 3749707776,
+    "gpu_start": {
+      "used_mib": 3943,
+      "utilization_percent_snapshot": 0
+    },
+    "gpu_end": {
+      "used_mib": 4083,
+      "utilization_percent_snapshot": 25
+    }
+  },
+  {
+    "batch_size": 4,
+    "accum": 2,
+    "effective_batch": 8,
+    "domain": "VIS",
+    "updates": 2,
+    "samples": 16,
+    "seconds": 4.623901314975228,
+    "samples_per_second": 3.4602814614969173,
+    "search_frames_per_second": 6.920562922993835,
+    "data_loader_seconds": 0.8403253919677809,
+    "iteration_seconds": 1.155975328743807,
+    "mean_loss": 0.9102211408317089,
+    "gradient_norms": [
+      4.096688270568848,
+      1.6672379970550537
+    ],
+    "peak_allocated_bytes": 4766165504,
+    "peak_reserved_bytes": 4919918592,
+    "gpu_start": {
+      "used_mib": 2299,
+      "utilization_percent_snapshot": 0
+    },
+    "gpu_end": {
+      "used_mib": 5199,
+      "utilization_percent_snapshot": 30
+    }
+  },
+  {
+    "batch_size": 4,
+    "accum": 2,
+    "effective_batch": 8,
+    "domain": "RedNIR",
+    "updates": 2,
+    "samples": 16,
+    "seconds": 4.086563814023975,
+    "samples_per_second": 3.9152698276954228,
+    "search_frames_per_second": 7.8305396553908455,
+    "data_loader_seconds": 0.8742876339820214,
+    "iteration_seconds": 1.0216409535059938,
+    "mean_loss": 0.7222664281725883,
+    "gradient_norms": [
+      1.8498468399047852,
+      3.268165111541748
+    ],
+    "peak_allocated_bytes": 4744391168,
+    "peak_reserved_bytes": 4919918592,
+    "gpu_start": {
+      "used_mib": 5199,
+      "utilization_percent_snapshot": 0
+    },
+    "gpu_end": {
+      "used_mib": 5199,
+      "utilization_percent_snapshot": 19
+    }
+  },
+  {
+    "batch_size": 4,
+    "accum": 2,
+    "effective_batch": 8,
+    "domain": "NIR",
+    "updates": 2,
+    "samples": 16,
+    "seconds": 4.650560209003743,
+    "samples_per_second": 3.4404457271670434,
+    "search_frames_per_second": 6.880891454334087,
+    "data_loader_seconds": 0.9747154039796442,
+    "iteration_seconds": 1.1626400522509357,
+    "mean_loss": 1.0316151976585388,
+    "gradient_norms": [
+      1.9012013673782349,
+      1.5332236289978027
+    ],
+    "peak_allocated_bytes": 5017252864,
+    "peak_reserved_bytes": 5289017344,
+    "gpu_start": {
+      "used_mib": 5199,
+      "utilization_percent_snapshot": 19
+    },
+    "gpu_end": {
+      "used_mib": 5551,
+      "utilization_percent_snapshot": 54
+    }
+  },
+  {
+    "batch_size": 8,
+    "accum": 1,
+    "effective_batch": 8,
+    "domain": "VIS",
+    "updates": 2,
+    "samples": 16,
+    "seconds": 4.105971396958921,
+    "samples_per_second": 3.896763628662968,
+    "search_frames_per_second": 7.793527257325936,
+    "data_loader_seconds": 2.049609619018156,
+    "iteration_seconds": 2.0529856984794606,
+    "mean_loss": 0.9087565839290619,
+    "gradient_norms": [
+      1.9763673543930054,
+      2.981182336807251
+    ],
+    "peak_allocated_bytes": 7243561984,
+    "peak_reserved_bytes": 7728005120,
+    "gpu_start": {
+      "used_mib": 2299,
+      "utilization_percent_snapshot": 34
+    },
+    "gpu_end": {
+      "used_mib": 7877,
+      "utilization_percent_snapshot": 55
+    }
+  },
+  {
+    "batch_size": 8,
+    "accum": 1,
+    "effective_batch": 8,
+    "domain": "RedNIR",
+    "updates": 2,
+    "samples": 16,
+    "seconds": 3.786930106987711,
+    "samples_per_second": 4.225058173235496,
+    "search_frames_per_second": 8.450116346470992,
+    "data_loader_seconds": 1.925206252024509,
+    "iteration_seconds": 1.8934650534938555,
+    "mean_loss": 0.7212253734469414,
+    "gradient_norms": [
+      2.475564479827881,
+      1.971985101699829
+    ],
+    "peak_allocated_bytes": 7196909568,
+    "peak_reserved_bytes": 7728005120,
+    "gpu_start": {
+      "used_mib": 7877,
+      "utilization_percent_snapshot": 0
+    },
+    "gpu_end": {
+      "used_mib": 7877,
+      "utilization_percent_snapshot": 48
+    }
+  },
+  {
+    "batch_size": 8,
+    "accum": 1,
+    "effective_batch": 8,
+    "domain": "NIR",
+    "updates": 2,
+    "samples": 16,
+    "seconds": 4.153750885045156,
+    "samples_per_second": 3.8519401964150437,
+    "search_frames_per_second": 7.703880392830087,
+    "data_loader_seconds": 2.0129180840449408,
+    "iteration_seconds": 2.076875442522578,
+    "mean_loss": 1.032774567604065,
+    "gradient_norms": [
+      1.6851963996887207,
+      1.8889881372451782
+    ],
+    "peak_allocated_bytes": 7736902144,
+    "peak_reserved_bytes": 8545894400,
+    "gpu_start": {
+      "used_mib": 7877,
+      "utilization_percent_snapshot": 48
+    },
+    "gpu_end": {
+      "used_mib": 8657,
+      "utilization_percent_snapshot": 29
+    }
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "domain": "NIR",
+  "batch": 2,
+  "max_abs_differences": {
+    "score": [
+      0.0009765625,
+      0.00390625
+    ],
+    "size": [
+      0.0078125,
+      0.00390625
+    ],
+    "offset": [
+      0.015625,
+      0.01953125
+    ],
+    "pred_boxes": [
+      0.00018310546875,
+      0.0
+    ],
+    "implicit": [
+      0.10546875,
+      0.1015625
+    ]
+  },
+  "batched_loss": 0.14207081496715546,
+  "separate_mean_loss": 0.1426389515399933,
+  "history_sample_0_max_abs_differences": {
+    "score": 0.0,
+    "size": 0.0,
+    "offset": 0.0,
+    "pred_boxes": 0.0,
+    "implicit": 0.0
+  },
+  "image_sample_0_max_abs_differences": {
+    "score": 0.0,
+    "size": 0.0,
+    "offset": 0.0,
+    "pred_boxes": 0.0,
+    "implicit": 0.0
+  }
+}
