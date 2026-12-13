@@ -44,6 +44,12 @@ def read_cfg(path):
             raise ValueError("save_every must be a positive integer")
         if not isinstance(train.get("save_adapter", False), bool):
             raise ValueError("save_adapter must be a boolean")
+        if (not isinstance(train.get("print_interval", 50), int)
+                or isinstance(train.get("print_interval", 50), bool)
+                or train.get("print_interval", 50) < 1):
+            raise ValueError("print_interval must be a positive integer")
+        if train.get("checkpoint_layout", "legacy") not in ("legacy", "per_epoch"):
+            raise ValueError("checkpoint_layout must be legacy or per_epoch")
     except (KeyError, TypeError) as exc:
         raise ValueError(f"Missing or invalid configuration field: {exc}") from exc
     return cfg

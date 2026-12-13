@@ -10,10 +10,10 @@ import numpy as np
 from qhst.protocols import read_manifest, split_fingerprint
 
 
-def verify(manifest, results):
+def verify(manifest, results, expected_split="test"):
     rows = read_manifest(manifest)
-    if any(row.get("source_split") != "test" for row in rows):
-        raise ValueError("Only the official test manifest may be verified here")
+    if any(row.get("source_split") != expected_split for row in rows):
+        raise ValueError(f"Prediction manifest must contain only source_split={expected_split}")
     directory = Path(results)
     summary = json.loads((directory / "metrics.json").read_text())
     if summary["manifest_sha256"] != split_fingerprint(rows):

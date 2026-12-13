@@ -23,6 +23,15 @@ def giou(a,b):
     enc=(torch.maximum(a2,b2)-torch.minimum(a[:,:2],b[:,:2])).clamp_min(0).prod(1)
     return inter/union.clamp_min(1e-6)-(enc-union)/enc.clamp_min(1e-6)
 
+
+def box_iou_xywh(a, b):
+    """Per-sample IoU for normalized xywh boxes; never a GIoU surrogate."""
+    a2 = a[:, :2] + a[:, 2:]
+    b2 = b[:, :2] + b[:, 2:]
+    overlap = (torch.minimum(a2, b2) - torch.maximum(a[:, :2], b[:, :2])).clamp_min(0).prod(1)
+    union = a[:, 2:].prod(1) + b[:, 2:].prod(1) - overlap
+    return overlap / union.clamp_min(1e-6)
+
 def tracking_loss(out,gt):
     parts = tracking_loss_parts(out, gt)
     return parts['total']
@@ -58,4 +67,5 @@ def tracking_loss_parts(out,gt):
     l1=F.l1_loss(pred_xyxy,gt_xyxy)
     giou_loss=(1-giou(pred,torch.cat((gt_xyxy[:,:2],gt_xyxy[:,2:]-gt_xyxy[:,:2]),1))).mean()
     return {'focal': focal, 'l1': l1, 'giou': giou_loss,
+            'iou': box_iou_xywh(pred.detach(), gt.detach()).mean(),
             'total': focal+5*l1+2*giou_loss}

@@ -1,4 +1,4 @@
-"""Run a two-frame gradient audit on synthetic or manifest-backed input."""
+"""Run a configured-frame gradient audit on synthetic or manifest-backed input."""
 
 import argparse
 import json
@@ -114,8 +114,9 @@ def main(argv=None):
     else:
         template = torch.rand(1, bands, data["template_size"], data["template_size"], device=device)
         search = torch.rand(1, bands, data["search_size"], data["search_size"], device=device)
-        searches = search[:, None].expand(-1, 2, -1, -1, -1)
-        boxes = torch.tensor([[[.35, .35, .3, .3]] * 2], device=device)
+        frame_count = data["num_search"]
+        searches = search[:, None].expand(-1, frame_count, -1, -1, -1)
+        boxes = torch.tensor([[[.35, .35, .3, .3]] * frame_count], device=device)
         rgb_indices = [0, bands // 2, bands - 1]
         input_source = "synthetic"
     model.zero_grad(set_to_none=True)

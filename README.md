@@ -2,7 +2,9 @@
 
 已实施的程序分层、五个参考项目的目录/文件连接图见 [docs/framework_v02_zh.md](docs/framework_v02_zh.md)；初版 Qwen-Track 对照和本轮集成见 [docs/integration_progress_zh.md](docs/integration_progress_zh.md)；模型审查与后续设计见 [docs/architecture_review_zh.md](docs/architecture_review_zh.md)。当前源码对应的方法、模块、张量、梯度及训练测试图见 [docs/figures/28_current_code_flow.md](docs/figures/28_current_code_flow.md)。数据预检、模型诊断、profile、结果分析及配置工具的命令见 [docs/tools_zh.md](docs/tools_zh.md)。
 
-本轮 P0 源码核对、已修改内容与验证边界见 [源码映射](docs/source_mapping.md)、[张量接口契约](docs/implementation_contracts.md)、[变更记录](docs/v0.2_changes.md)、[验证记录](docs/verification_v0.2.md)、[HOT2023 训练前验收](docs/HOT2023_pretrain_verification.md)和[实验计划](docs/experiment_plan.md)。CENTER 训练监督现使用 DaSSP 原生预测峰值框与尺度相关 Gaussian heatmap；HOT2023 三域局部 HSI/伪彩解码已与 DaSSP 公式逐元素一致，61,977 帧全量解码通过。宿主机 CUDA 三域梯度及固定片段过拟合已通过；因训练/官方测试之间有 71 帧相同输入，正式训练准入尚未通过。
+本轮 P0 源码核对、已修改内容与验证边界见 [源码映射](docs/source_mapping.md)、[张量接口契约](docs/implementation_contracts.md)、[变更记录](docs/v0.2_changes.md)、[验证记录](docs/verification_v0.2.md)、[HOT2023 训练前验收](docs/HOT2023_pretrain_verification.md)和[实验计划](docs/experiment_plan.md)。CENTER 训练监督现使用 DaSSP 原生预测峰值框与尺度相关 Gaussian heatmap；HOT2023 三域局部 HSI/伪彩解码已与 DaSSP 公式逐元素一致，61,977 帧全量解码通过。宿主机 CUDA 三域梯度及固定片段过拟合已通过；训练/官方测试之间的 71 帧相同输入已记录，按用户确定的官方完整划分继续实验并披露该限制。
+
+**S3_B8 独立实验：**三搜索帧、Batch 8、逐 Epoch 不可变权重、标准化训练日志和独立测试 Watcher 的配置、已执行验收与命令见 [HOT2023 S3_B8 运行记录](docs/HOT2023_S3_B8_run.md)。原 S2 配置及第 1–5 轮权重保留；S3 从相同 DaSSP clean-init 重新开始，不从 S2 权重续训。S3 正式第 1 轮的 6000 样本训练已完成，已从该轮权重独立恢复第 2–30 轮；Watcher 在单独会话中监控权重，等待训练结束后使用 GPU 2 补测，测试不阻塞训练。
 
 ## 项目入口与目录
 
@@ -114,6 +116,15 @@ $PY -m tools.verify_hot2023_predictions \
 ```
 
 `latest.pt` 包含模型、优化器、StepLR、配置、manifest 指纹与 Python/NumPy/PyTorch RNG；每 5 轮及最终轮另存权重。`--stop-after-epoch` 只控制本次进程停止点，不修改 checkpoint 中的 30 轮配置。官方测试集不会生成 `best.pt`。`history.jsonl` 记录真实样本数、损失、耗时和 PyTorch CUDA allocated/reserved 峰值。测试输出逐序列 xywh 文件和 `qhst_ope_v1` 内部 OPE 汇总；此协议尚未与 HOT2023 官方评价程序完全核对，不能直接作为论文中的官方 AUC/DP@20。A0 DaSSP Dense 与原始 CE 基线须使用相同 ViPT 来源初始化，原始 CE 的独立对照安排见 [说明](experiments/dassp_original_ce/README.md)。
+
+上面是保留的 **S2** 命令。新的 **S3_B8** 使用独立配置和输出目录；第 1 轮权重已保存，当前可用以下脚本分别恢复训练和监控测试队列。运行前先按 [S3 记录](docs/HOT2023_S3_B8_run.md)核对进度，避免重复启动：
+
+```bash
+bash tools/continue_s3_after_epoch1.sh
+# 或分别在独立 tmux 会话运行 train_hot2023_s3.sh --resume 与 watch_hot2023_s3.sh 2
+```
+
+S3 每轮只写一次 `checkpoints/QwenHSTrack_epXXXX.pth.tar` 和对应 `.ready`，`latest.pt`/`final.pt` 是硬链接；训练 JSONL/CSV、TensorBoard 和逐轮内部 OPE 汇总分别位于 `logs/`、`tensorboard/` 和 `evaluation/`。官方测试集用于记录演化，不自动选择 `best.pt`。
 
 ## 5. HOT 数据接口（明确，不猜测）
 

@@ -1,13 +1,43 @@
 """Atomic epoch checkpoints and exact-config resume."""
 
 from pathlib import Path
+import hashlib
+import json
+import os
 import random
 
 import numpy as np
 import torch
 
 
-def save_checkpoint(path, model, optimizer, scheduler, cfg, epoch, train_hash, val_hash=None, best_auc=None, rng_by_rank=None):
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for block in iter(lambda: handle.read(4 * 1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _atomic_json(path, payload):
+    path = Path(path)
+    temporary = path.with_name(path.name + f".{os.getpid()}.tmp")
+    temporary.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    os.replace(temporary, path)
+
+
+def link_checkpoint(source, destination):
+    """Atomically point a stable name at one immutable epoch file on this filesystem."""
+    source, destination = Path(source), Path(destination)
+    temporary = destination.with_name(destination.name + f".{os.getpid()}.tmp")
+    try:
+        os.link(source, temporary)
+        os.replace(temporary, destination)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def save_checkpoint(path, model, optimizer, scheduler, cfg, epoch, train_hash, val_hash=None, best_auc=None,
+                    rng_by_rank=None, provenance=None):
     numpy_state = np.random.get_state()
     state = {
         "epoch": epoch, "config": cfg, "model": model.state_dict(),
@@ -18,6 +48,7 @@ def save_checkpoint(path, model, optimizer, scheduler, cfg, epoch, train_hash, v
                       numpy_state[2], numpy_state[3], numpy_state[4]),
         "train_manifest_sha256": train_hash, "val_manifest_sha256": val_hash,
         "best_auc": best_auc,
+        "provenance": provenance or {},
     }
     if scheduler is not None:
         state["scheduler"] = scheduler.state_dict()
@@ -25,9 +56,34 @@ def save_checkpoint(path, model, optimizer, scheduler, cfg, epoch, train_hash, v
         state["rng_by_rank"] = rng_by_rank
     destination = Path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    temporary = destination.with_suffix(destination.suffix + ".tmp")
+    temporary = destination.with_name(destination.name + f".{os.getpid()}.tmp")
     torch.save(state, temporary)
-    temporary.replace(destination)
+    with temporary.open("rb") as handle:
+        os.fsync(handle.fileno())
+    os.replace(temporary, destination)
+
+
+def publish_epoch_checkpoint(directory, model, optimizer, scheduler, cfg, epoch, train_hash,
+                             val_hash=None, best_auc=None, rng_by_rank=None, provenance=None):
+    """Write once, verify, then publish a ready marker and cheap latest/final links."""
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    number = epoch + 1
+    path = directory / f"QwenHSTrack_ep{number:04d}.pth.tar"
+    ready = Path(str(path) + ".ready")
+    if path.exists() or ready.exists():
+        raise FileExistsError(f"Immutable epoch checkpoint already exists: {path}")
+    save_checkpoint(path, model, optimizer, scheduler, cfg, epoch, train_hash,
+                    val_hash, best_auc, rng_by_rank, provenance)
+    fingerprint = sha256_file(path)
+    marker = {"epoch": number, "checkpoint": path.name, "size_bytes": path.stat().st_size,
+              "sha256": fingerprint, "train_manifest_sha256": train_hash,
+              "provenance": provenance or {}}
+    _atomic_json(ready, marker)
+    link_checkpoint(path, directory.parent / "latest.pt")
+    if number == cfg["train"]["epochs"]:
+        link_checkpoint(path, directory.parent / "final.pt")
+    return marker
 
 
 def save_adapter_checkpoint(path, model, cfg, epoch, train_hash, val_hash=None):
